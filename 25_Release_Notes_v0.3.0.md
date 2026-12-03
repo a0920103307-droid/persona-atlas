@@ -15,6 +15,9 @@ Mobile-first social persona cards and a consent-based pair growth loop.
 - Deleting either capture invalidates the pair comparison.
 - English-first interface with Traditional Chinese as a secondary option.
 
+SHA-256:
+`C80BEFC410312327AB9D764371ECDC5E3BB67A7F10D809E217A444A33AC23388`
+
 ## Extension
 
 Chrome/Edge Manifest V3 extension, version 0.3.0:
