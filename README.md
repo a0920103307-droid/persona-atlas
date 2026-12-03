@@ -161,6 +161,7 @@ paid traffic.
 - [English-first go-to-market plan](13_全球推廣與首批用戶計畫.md)
 - [English launch copy bank](22_English_Launch_Copy.md)
 - [Chrome Web Store listing draft](23_Chrome_Web_Store_Listing.md)
+- [v0.2.1 release notes](24_Release_Notes_v0.2.1.md)
 - [Wordware source review](02_Wordware完整原始碼研究報告.md)
 - [License boundary](03_授權與可合法重用元件清單.md)
 - [Global competitor matrix](05_競品比較矩陣.csv)

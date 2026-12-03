@@ -79,12 +79,12 @@ send the user-approved capture to the persona-generation service.
 ## Store assets needed
 
 - 128×128 icon: `extension/icons/128.png`.
-- Screenshot 1: English extension popup before consent.
-- Screenshot 2: visible-data preview with consent checkbox.
-- Screenshot 3: English social persona card.
-- Screenshot 4: delete control and privacy notice.
-- Small promo tile: 440×280.
-- Marquee: 1400×560.
+- Screenshot 1: `qa/store/01-profile-based.png`.
+- Screenshot 2: `qa/store/02-preview-and-consent.png`.
+- Screenshot 3: `qa/store/03-persona-card.png`.
+- Screenshot 4: `qa/store/04-delete-anytime.png`.
+- Small promo tile: `qa/store/small-promo-440x280.png`.
+- Marquee: `qa/store/marquee-1400x560.png`.
 
 ## Reviewer notes
 
@@ -112,8 +112,8 @@ Terms:
 - [x] Test the packaged extension in a clean browser profile.
 - [x] Verify the X selector and full consent/capture/result/delete flow.
 - [ ] Verify Threads, Instagram, and LinkedIn against live logged-in sessions.
-- [ ] Capture current popup and result screenshots.
+- [x] Capture current popup and result screenshots.
 - [ ] Recheck Chrome Web Store user-data and limited-use requirements.
 - [ ] Confirm trademark and brand clearance.
 - [ ] Confirm support email and incident-response owner.
-- [ ] Produce final promotional images.
+- [x] Produce final promotional images.

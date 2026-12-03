@@ -12,6 +12,8 @@ Fallback product: **fixed questionnaire and pair comparison**
   `https://github.com/a0920103307-droid/persona-atlas`
 - [x] GitHub Actions test/package workflow passing.
 - [x] GitHub `v0.2.1` release with extension ZIP asset.
+- [x] Chrome Web Store image pack prepared at 1280×800, 440×280, and
+  1400×560.
 - [x] Cloudflare Pages project: `persona-atlas`
 - [x] Direct Pages URL: `https://persona-atlas-2ws.pages.dev`
 - [x] D1 database: `persona-atlas`
@@ -74,6 +76,7 @@ comparisons that need a common input.
 - [ ] Recheck platform DOM selectors after each social-network UI release.
 - [ ] Complete Chrome Web Store and Edge Add-ons review before public store
   distribution.
+- [ ] Reauthenticate the Chrome Web Store developer account before upload.
 - [ ] Add payment checkout and entitlement enforcement.
 - [ ] Run the first 20-user English beta cohort.
 - [ ] Obtain legal review for target launch markets.

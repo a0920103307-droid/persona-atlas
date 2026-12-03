@@ -244,6 +244,13 @@ Evidence:
 - [Consented preview](qa/extension-preview-clean-install.png)
 - [Extension E2E result](qa/extension-e2e-social-result.png)
 
+The `v0.2.1` GitHub release asset was downloaded separately, expanded, and
+loaded into another clean Chromium profile. The browser detected version
+`0.2.1`, rendered the popup without console errors, and the release asset digest
+matched:
+
+`0747B3BEE43FA1C6DDB8183406DF9B6C47A6A6AF488E9656E04C9FAC341D34FC`
+
 ## 7. Commercial boundary
 
 The current product can support a free acquisition test, but payment should not
