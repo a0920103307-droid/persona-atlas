@@ -43,6 +43,10 @@ support matrix and a beta warning rather than claiming permanent compatibility.
 
 - Source: [`extension/`](extension/)
 - Package: [`release/persona-atlas-extension.zip`](release/persona-atlas-extension.zip)
+- GitHub repository:
+  <https://github.com/a0920103307-droid/persona-atlas>
+- GitHub release:
+  <https://github.com/a0920103307-droid/persona-atlas/releases/tag/v0.2.0>
 - Public download:
   <https://persona.creatorreplyai.com/downloads/persona-atlas-extension.zip>
 - Browser support: Chrome and Edge, Manifest V3, minimum Chrome 120.
@@ -219,6 +223,26 @@ Visual QA found and fixed:
 
 The final mobile layout has matching client and scroll widths at the 390px
 viewport with no horizontal page scroll.
+
+### Clean extension runtime test
+
+The exact GitHub release ZIP was downloaded, expanded into a fresh directory,
+and loaded into a clean Chromium profile.
+
+- Extension name/version detected: `Persona Atlas Social Capture 0.2.0`.
+- Popup rendered with no console or page errors.
+- Synthetic X visible-profile fixture returned the correct platform, name,
+  handle, bio, and six post samples.
+- Analyze remained disabled before consent and enabled after consent.
+- The extension created a production capture and opened the result page.
+- Real DeepSeek analysis produced the `Muse` archetype.
+- Delete control removed the result and returned the capture-unavailable state.
+
+Evidence:
+
+- [Clean popup](qa/extension-popup-clean-install.png)
+- [Consented preview](qa/extension-preview-clean-install.png)
+- [Extension E2E result](qa/extension-e2e-social-result.png)
 
 ## 7. Commercial boundary
 

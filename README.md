@@ -9,6 +9,11 @@ Production URL: <https://persona.creatorreplyai.com>
 Extension install page: <https://persona.creatorreplyai.com/extension.html>  
 Direct Cloudflare Pages URL: <https://persona-atlas-2ws.pages.dev>
 
+GitHub repository:
+<https://github.com/a0920103307-droid/persona-atlas>  
+GitHub release:
+<https://github.com/a0920103307-droid/persona-atlas/releases/tag/v0.2.0>
+
 Traditional Chinese remains available as a secondary interface. Product
 direction, outreach, launch copy, and public documentation are English-first.
 
@@ -57,6 +62,10 @@ relationship success.
 ## Install the extension
 
 Download the packaged extension:
+
+<https://github.com/a0920103307-droid/persona-atlas/releases/download/v0.2.0/persona-atlas-extension.zip>
+
+Mirror:
 
 <https://persona.creatorreplyai.com/downloads/persona-atlas-extension.zip>
 

@@ -8,6 +8,10 @@ Fallback product: **fixed questionnaire and pair comparison**
 ## Live infrastructure
 
 - [x] Custom domain: `https://persona.creatorreplyai.com`
+- [x] Public GitHub repository:
+  `https://github.com/a0920103307-droid/persona-atlas`
+- [x] GitHub Actions test/package workflow passing.
+- [x] GitHub `v0.2.0` release with extension ZIP asset.
 - [x] Cloudflare Pages project: `persona-atlas`
 - [x] Direct Pages URL: `https://persona-atlas-2ws.pages.dev`
 - [x] D1 database: `persona-atlas`
@@ -32,7 +36,8 @@ Fallback product: **fixed questionnaire and pair comparison**
 - [x] Downloadable persona card.
 - [x] Immediate hard-delete flow using a fragment-held delete token.
 - [x] Extension icon set and packaged release.
-- [x] GitHub CI/release workflow prepared.
+- [x] Clean-profile installation from the GitHub release ZIP.
+- [x] Synthetic X extension preview, consent, capture, result, and deletion E2E.
 
 ## Secondary questionnaire flow
 
@@ -64,8 +69,8 @@ comparisons that need a common input.
 
 ## Open launch work
 
-- [ ] Install the packaged extension in a clean Chrome/Edge profile and verify
-  each supported platform in a logged-in real session.
+- [ ] Verify Threads, Instagram, and LinkedIn in a logged-in real session;
+  X selector flow has passed a deterministic clean-profile E2E fixture.
 - [ ] Recheck platform DOM selectors after each social-network UI release.
 - [ ] Complete Chrome Web Store and Edge Add-ons review before public store
   distribution.

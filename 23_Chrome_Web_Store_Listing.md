@@ -109,7 +109,9 @@ Terms:
 
 ## Pre-submission blockers
 
-- [ ] Test all four platform selectors in a clean browser profile.
+- [x] Test the packaged extension in a clean browser profile.
+- [x] Verify the X selector and full consent/capture/result/delete flow.
+- [ ] Verify Threads, Instagram, and LinkedIn against live logged-in sessions.
 - [ ] Capture current popup and result screenshots.
 - [ ] Recheck Chrome Web Store user-data and limited-use requirements.
 - [ ] Confirm trademark and brand clearance.
