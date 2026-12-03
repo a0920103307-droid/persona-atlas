@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-12-04
+
+- Added resilient X profile-title and description fallbacks.
+- Added article-based X post extraction for the current DOM.
+- Improved Threads post fallbacks for visible paragraph content.
+- Verified extraction against the public X profile DOM.
+
 ## 0.2.0 — 2026-12-03
 
 - Added production Cloudflare API origin.

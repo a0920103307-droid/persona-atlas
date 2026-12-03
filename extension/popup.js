@@ -54,7 +54,14 @@ async function extractVisibleProfile() {
 
   const pickText = (selectors) =>
     selectors
-      .map((selector) => document.querySelector(selector)?.innerText?.trim())
+      .map((selector) => {
+        const node = document.querySelector(selector);
+        return (
+          node?.innerText?.trim() ||
+          node?.content?.trim() ||
+          node?.getAttribute?.("content")?.trim()
+        );
+      })
       .find(Boolean) || "";
   const meta = (name) =>
     document.querySelector(`meta[property="${name}"],meta[name="${name}"]`)?.content || "";
@@ -67,13 +74,51 @@ async function extractVisibleProfile() {
   let bio = "";
   let posts = [];
   if (platform === "x") {
-    displayName = pickText(['[data-testid="UserName"] span', "main h2 span"]);
-    bio = pickText(['[data-testid="UserDescription"]', 'div[data-testid="UserProfileHeader_Items"]']);
-    posts = allTexts(['[data-testid="tweetText"]']);
+    const metadataTitle = pickText([
+      'meta[property="og:title"]',
+      'meta[name="twitter:title"]',
+    ]);
+    const pageTitle =
+      document.title.includes("(@") || !metadataTitle
+        ? document.title
+        : metadataTitle;
+    displayName = clean(
+      pageTitle
+        .replace(/\s+\(@[^)]+\).*$/u, "")
+        .replace(/\s+on X.*$/iu, "")
+        .replace(/^X\s*(?:上的|の|의)\s*/u, "")
+        .replace(/\s*[/•|]\s*X\s*$/u, ""),
+      100,
+    );
+    bio = pickText([
+      '[data-testid="UserDescription"]',
+      'div[data-testid="UserProfileHeader_Items"]',
+      'meta[name="description"]',
+      'meta[property="og:description"]',
+    ]);
+    const xTextNodes = [...document.querySelectorAll('[data-testid="tweetText"]')]
+      .map((node) => clean(node.innerText || node.textContent, 1_200))
+      .filter((text) => text.length >= 12);
+    posts = xTextNodes.length
+      ? xTextNodes
+      : [...document.querySelectorAll("article")]
+          .map((article) => {
+            const candidates = [...article.querySelectorAll('div[dir="auto"], p')]
+              .map((node) => clean(node.innerText || node.textContent, 1_200))
+              .filter((text) => text.length >= 12)
+              .sort((left, right) => right.length - left.length);
+            return candidates[0] || "";
+          })
+          .filter(Boolean);
   } else if (platform === "threads") {
     displayName = pickText(["main h1", "main h2", 'meta[property="og:title"]']);
     bio = meta("og:description") || pickText(["main header"]);
-    posts = allTexts(['article [dir="auto"]', 'article span']);
+    posts = allTexts([
+      'article [dir="auto"]',
+      'article span',
+      'main p',
+      'main div[dir="auto"]',
+    ]);
   } else if (platform === "instagram") {
     displayName = meta("og:title").split("(")[0].trim();
     bio = meta("og:description");

@@ -1,7 +1,7 @@
 # Chrome Web Store Listing Draft
 
 Status: pre-submission draft  
-Product version: 0.2.0
+Product version: 0.2.1
 
 ## Listing
 

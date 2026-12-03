@@ -12,7 +12,7 @@ Direct Cloudflare Pages URL: <https://persona-atlas-2ws.pages.dev>
 GitHub repository:
 <https://github.com/a0920103307-droid/persona-atlas>  
 GitHub release:
-<https://github.com/a0920103307-droid/persona-atlas/releases/tag/v0.2.0>
+<https://github.com/a0920103307-droid/persona-atlas/releases/tag/v0.2.1>
 
 Traditional Chinese remains available as a secondary interface. Product
 direction, outreach, launch copy, and public documentation are English-first.
@@ -63,7 +63,7 @@ relationship success.
 
 Download the packaged extension:
 
-<https://github.com/a0920103307-droid/persona-atlas/releases/download/v0.2.0/persona-atlas-extension.zip>
+<https://github.com/a0920103307-droid/persona-atlas/releases/download/v0.2.1/persona-atlas-extension.zip>
 
 Mirror:
 

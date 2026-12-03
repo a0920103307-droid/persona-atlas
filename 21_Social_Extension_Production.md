@@ -1,7 +1,7 @@
 # Persona Atlas Social Extension
 
 Production implementation and release record  
-Version: 0.2.0  
+Version: 0.2.1  
 Updated: 2026-12-03
 
 ## 1. Product definition
@@ -46,7 +46,7 @@ support matrix and a beta warning rather than claiming permanent compatibility.
 - GitHub repository:
   <https://github.com/a0920103307-droid/persona-atlas>
 - GitHub release:
-  <https://github.com/a0920103307-droid/persona-atlas/releases/tag/v0.2.0>
+  <https://github.com/a0920103307-droid/persona-atlas/releases/tag/v0.2.1>
 - Public download:
   <https://persona.creatorreplyai.com/downloads/persona-atlas-extension.zip>
 - Browser support: Chrome and Edge, Manifest V3, minimum Chrome 120.
@@ -229,7 +229,7 @@ viewport with no horizontal page scroll.
 The exact GitHub release ZIP was downloaded, expanded into a fresh directory,
 and loaded into a clean Chromium profile.
 
-- Extension name/version detected: `Persona Atlas Social Capture 0.2.0`.
+- Extension name/version detected: `Persona Atlas Social Capture 0.2.1`.
 - Popup rendered with no console or page errors.
 - Synthetic X visible-profile fixture returned the correct platform, name,
   handle, bio, and six post samples.

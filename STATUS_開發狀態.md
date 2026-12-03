@@ -11,7 +11,7 @@ Fallback product: **fixed questionnaire and pair comparison**
 - [x] Public GitHub repository:
   `https://github.com/a0920103307-droid/persona-atlas`
 - [x] GitHub Actions test/package workflow passing.
-- [x] GitHub `v0.2.0` release with extension ZIP asset.
+- [x] GitHub `v0.2.1` release with extension ZIP asset.
 - [x] Cloudflare Pages project: `persona-atlas`
 - [x] Direct Pages URL: `https://persona-atlas-2ws.pages.dev`
 - [x] D1 database: `persona-atlas`
