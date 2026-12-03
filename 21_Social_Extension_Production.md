@@ -234,7 +234,7 @@ viewport with no horizontal page scroll.
 The exact GitHub release ZIP was downloaded, expanded into a fresh directory,
 and loaded into a clean Chromium profile.
 
-- Extension name/version detected: `Persona Atlas Social Capture 0.2.1`.
+- Extension name/version detected: `Persona Atlas Social Capture 0.3.0`.
 - Popup rendered with no console or page errors.
 - Synthetic X visible-profile fixture returned the correct platform, name,
   handle, bio, and six post samples.
@@ -248,13 +248,16 @@ Evidence:
 - [Clean popup](qa/extension-popup-clean-install.png)
 - [Consented preview](qa/extension-preview-clean-install.png)
 - [Extension E2E result](qa/extension-e2e-social-result.png)
+- [Mobile Web Paste Mode](qa/web-paste-mobile.png)
+- [Mobile pair comparison](qa/social-pair-result-mobile.png)
+- [1080×1350 pair card](qa/social-pair-card.png)
 
-The `v0.2.1` GitHub release asset was downloaded separately, expanded, and
+The `v0.3.0` GitHub release asset was downloaded separately, expanded, and
 loaded into another clean Chromium profile. The browser detected version
-`0.2.1`, rendered the popup without console errors, and the release asset digest
+`0.3.0`, rendered the popup without console errors, and the release asset digest
 matched:
 
-`0747B3BEE43FA1C6DDB8183406DF9B6C47A6A6AF488E9656E04C9FAC341D34FC`
+`C80BEFC410312327AB9D764371ECDC5E3BB67A7F10D809E217A444A33AC23388`
 
 ## 7. Commercial boundary
 
