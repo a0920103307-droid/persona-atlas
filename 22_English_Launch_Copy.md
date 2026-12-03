@@ -5,26 +5,26 @@ No post, message, email, or community submission has been sent.
 
 ## Primary launch post
 
-Your posts already have a pattern.
+Your recent posts already have a pattern.
 
-I built Persona Atlas to turn my own social profile into a shareable persona
-card—without another 50-question personality test.
+I built Persona Atlas so you can paste 3–10 posts on your phone and get a
+shareable persona card—without another 50-question personality test.
 
-The extension opens only when you click it. It shows the visible profile and
-posts first, asks for consent, and lets you delete the capture right after the
-result.
+You review what will be analyzed, confirm permission, and can delete the
+snapshot right after the result. Desktop users can optionally install the
+extension to capture their own profile faster.
 
 It is a reflection tool, not a diagnosis.
 
-Try the English beta: https://persona.creatorreplyai.com/extension.html
+Try the English beta: https://persona.creatorreplyai.com/paste.html
 
 ## Short posts
 
 1.
 
-> I turned my social profile into a persona card in one click.
+> I turned my last few posts into a persona card on my phone.
 >
-> No 50-question test. Preview first. Consent second. Delete anytime.
+> No install. No 50-question test. Preview first. Consent second. Delete anytime.
 >
 > That is Persona Atlas.
 
@@ -40,8 +40,8 @@ Try the English beta: https://persona.creatorreplyai.com/extension.html
 
 > Built a small English-first social persona product:
 >
-> Open your own profile → review the visible posts → consent → get a shareable
-> card.
+> Paste 3–10 posts → review and consent → get a shareable card → invite a
+> consenting friend for a pair comparison.
 >
 > No background scraping. No password access. No diagnosis language.
 
@@ -63,8 +63,9 @@ Try the English beta: https://persona.creatorreplyai.com/extension.html
 
 ## Community post
 
-> Hi everyone—I’m testing an English-first Chrome/Edge extension that turns your
-> own X, Threads, Instagram, or LinkedIn profile into a social persona card.
+> Hi everyone—I’m testing an English-first social persona tool. You can paste
+> 3–10 of your own posts on mobile, or use the optional Chrome/Edge extension
+> for your own X, Threads, Instagram, or LinkedIn profile.
 >
 > It reads only the profile page you open and click. You see the preview before
 > anything is uploaded, and you can delete the capture immediately.
@@ -79,11 +80,12 @@ Subject: English beta: turn your own profile into a persona card
 
 > Hi [Name],
 >
-> I’m building Persona Atlas, an English-first persona card that uses a social
-> profile you explicitly choose instead of a long questionnaire.
+> I’m building Persona Atlas, an English-first persona card that uses posts or
+> a profile you explicitly choose instead of a long questionnaire.
 >
-> The extension shows exactly what it reads before upload, requires a
-> permission/ownership checkbox, and lets you delete the capture immediately.
+> The web version works on mobile without installation. The optional extension
+> shows exactly what it reads before upload. Both require consent and offer
+> immediate deletion.
 >
 > I’d like to offer beta access for an honest test. There is no requirement to
 > praise it or post about it. I’m specifically looking for feedback on whether
@@ -125,7 +127,7 @@ Subject: English beta: turn your own profile into a persona card
 
 4.
 
-> One card is self-reflection. Two consenting cards are a conversation about
+> One card is self-reflection. Two consenting cards become a shareable map of
 > the rhythm between us.
 
 ## Disclosure lines

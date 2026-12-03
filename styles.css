@@ -134,6 +134,7 @@ button {
 
 .pill-button {
   min-width: 54px;
+  color: var(--ink);
   padding: 10px 16px;
   background: transparent;
   border: 1px solid var(--ink);
@@ -141,6 +142,7 @@ button {
   cursor: pointer;
   font-weight: 700;
   letter-spacing: 0.08em;
+  text-decoration: none;
 }
 
 main {
@@ -233,6 +235,7 @@ h2 {
   justify-content: center;
   border: 0;
   cursor: pointer;
+  text-decoration: none;
   transition:
     transform 180ms ease,
     background-color 180ms ease,
@@ -257,6 +260,7 @@ h2 {
 .secondary-button {
   min-height: 50px;
   padding: 0 20px;
+  color: var(--ink);
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 999px;

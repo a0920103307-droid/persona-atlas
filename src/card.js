@@ -201,6 +201,120 @@ export function downloadPersonaCard({ nickname, archetypeId, scores, locale = "z
   return saveCanvas(canvas, `persona-${archetype.id}.png`);
 }
 
+export function downloadSocialPairCard({ pair, locale = "zh-Hant" }) {
+  const language = locale === "en" ? "en" : "zh";
+  const width = 1080;
+  const height = 1350;
+  const canvas = createCanvas(width, height);
+  const ctx = canvas.getContext("2d");
+  const left = pair.owner;
+  const right = pair.friend;
+  const leftArchetype = ARCHETYPES[left.archetypeId];
+  const rightArchetype = ARCHETYPES[right.archetypeId];
+
+  drawBackdrop(ctx, width, height, COLORS.teal);
+  drawBrand(ctx, width, locale);
+
+  ctx.fillStyle = "rgba(23,34,31,.72)";
+  ctx.font = "600 21px Arial, sans-serif";
+  ctx.fillText(
+    language === "en" ? "SOCIAL RHYTHM COMPARISON" : "雙人社交節奏對比",
+    72,
+    202,
+  );
+
+  ctx.fillStyle = COLORS.ink;
+  ctx.font = '700 46px Georgia, "Noto Serif TC", serif';
+  drawWrapped(ctx, leftArchetype[language], 72, 286, 410, 50, 2);
+  ctx.fillStyle = COLORS.coral;
+  ctx.font = "500 46px Georgia, serif";
+  ctx.fillText("×", 506, 282);
+  ctx.fillStyle = COLORS.ink;
+  ctx.font = '700 46px Georgia, "Noto Serif TC", serif';
+  drawWrapped(ctx, rightArchetype[language], 570, 286, 410, 50, 2);
+
+  ctx.fillStyle = "rgba(23,34,31,.66)";
+  ctx.font = "400 22px Arial, sans-serif";
+  ctx.fillText(left.displayName || "You", 72, 354);
+  ctx.fillText(right.displayName || "Friend", 570, 354);
+
+  roundedRect(ctx, 72, 400, 936, 560, 36);
+  ctx.fillStyle = COLORS.white;
+  ctx.fill();
+
+  pair.axes.forEach((axis, index) => {
+    const y = 478 + index * 116;
+    const labels = AXES[axis.key][language];
+    ctx.fillStyle = COLORS.ink;
+    ctx.font = "600 20px Arial, sans-serif";
+    ctx.fillText(labels[0], 112, y);
+    ctx.textAlign = "right";
+    ctx.fillText(labels[1], 968, y);
+    ctx.textAlign = "left";
+
+    roundedRect(ctx, 112, y + 20, 856, 18, 9);
+    ctx.fillStyle = "rgba(23,34,31,.1)";
+    ctx.fill();
+
+    for (const [score, color, offset] of [
+      [axis.ownerScore, COLORS.coral, -9],
+      [axis.friendScore, COLORS.teal, 9],
+    ]) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(112 + (856 * score) / 100 + offset, y + 29, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = COLORS.white;
+      ctx.lineWidth = 4;
+      ctx.stroke();
+    }
+  });
+
+  ctx.fillStyle = COLORS.coral;
+  ctx.beginPath();
+  ctx.arc(112, 997, 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = COLORS.ink;
+  ctx.font = "600 18px Arial, sans-serif";
+  ctx.fillText(left.displayName || "You", 128, 1003);
+  ctx.fillStyle = COLORS.teal;
+  ctx.beginPath();
+  ctx.arc(320, 997, 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = COLORS.ink;
+  ctx.fillText(right.displayName || "Friend", 336, 1003);
+
+  const copy = {
+    aligned: {
+      en: "Similar operating signals. The shorthand comes easily; the blind spots can rhyme too.",
+      zh: "你們的訊號相近，默契通常來得快，但盲點也可能彼此呼應。",
+    },
+    complementary: {
+      en: "Different edges that can balance each other. Name the rhythm before assuming it.",
+      zh: "不同的邊緣可以互補，但先把節奏說清楚，別急著假設對方懂。",
+    },
+    contrast: {
+      en: "Different operating systems. Clear expectations will matter more than guessing.",
+      zh: "你們的運作方式差異較大，清楚說明期待比互相猜測更重要。",
+    },
+  };
+  ctx.fillStyle = COLORS.ink;
+  ctx.font = '700 31px Georgia, "Noto Serif TC", serif';
+  drawWrapped(ctx, copy[pair.band][language], 72, 1070, 920, 45, 4);
+
+  ctx.fillStyle = "rgba(23,34,31,.58)";
+  ctx.font = "400 18px Arial, sans-serif";
+  ctx.fillText(
+    language === "en"
+      ? "Consent-based reflection and conversation — not a diagnosis or compatibility verdict."
+      : "以雙方同意為前提的反思與對話，不是心理診斷或關係判決。",
+    72,
+    1292,
+  );
+
+  return saveCanvas(canvas, "persona-atlas-social-pair.png");
+}
+
 export function downloadPairCard({
   leftNickname,
   rightNickname,

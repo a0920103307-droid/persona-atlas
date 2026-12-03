@@ -132,6 +132,126 @@
   margin-top: 10px;
 }
 
+.social-pair-invite,
+.social-pair-result {
+  padding: clamp(24px, 5vw, 38px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.social-pair-invite {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px 28px;
+  align-items: center;
+  color: var(--ink);
+  background:
+    linear-gradient(135deg, rgba(241, 199, 91, 0.24), transparent 52%),
+    var(--paper-deep);
+}
+
+.social-pair-invite h2,
+.social-pair-result h2 {
+  margin: 8px 0 0;
+  font-size: clamp(34px, 5vw, 48px);
+}
+
+.social-pair-invite p,
+.social-pair-result p {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+}
+
+.social-pair-invite .microcopy {
+  grid-column: 1 / -1;
+  min-height: 18px;
+  margin: 0;
+}
+
+.pair-invite-output {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-column: 1 / -1;
+  gap: 10px;
+}
+
+.pair-invite-output input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.social-pair-result {
+  display: grid;
+  gap: 24px;
+}
+
+.pair-result-head {
+  max-width: 760px;
+}
+
+.pair-axis-list {
+  display: grid;
+  gap: 13px;
+}
+
+.pair-axis-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 64px;
+  gap: 14px;
+  align-items: center;
+  padding: 17px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.pair-axis-row > span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.pair-axis-row > span:last-child {
+  text-align: right;
+}
+
+.pair-axis-line {
+  position: relative;
+  height: 5px;
+  background: rgba(23, 34, 31, 0.12);
+  border-radius: 999px;
+}
+
+.pair-axis-line i,
+.pair-axis-line b {
+  position: absolute;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(23, 34, 31, 0.16);
+  transform: translate(-50%, -50%);
+}
+
+.pair-axis-line i {
+  background: var(--coral);
+}
+
+.pair-axis-line b {
+  background: var(--teal);
+}
+
+.pair-axis-meta {
+  grid-column: 1 / -1;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
 @media (max-width: 680px) {
   .social-narrative {
     grid-template-columns: 1fr;
@@ -139,5 +259,13 @@
 
   .social-narrative article:first-child {
     grid-column: auto;
+  }
+
+  .social-pair-invite {
+    grid-template-columns: 1fr;
+  }
+
+  .pair-invite-output {
+    grid-template-columns: 1fr;
   }
 }

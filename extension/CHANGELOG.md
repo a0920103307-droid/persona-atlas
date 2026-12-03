@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — 2026-12-04
+
+- Added mobile-first Web Paste Mode as the primary acquisition path.
+- Added consent-based social persona pair invites.
+- Added deterministic pair comparisons without exposing source posts.
+- Added 1080×1350 social pair comparison cards.
+- Added pair comparison events to the analytics allowlist.
+- Added showcase-generator and creator-outreach search support in the growth
+  engine.
+
 ## 0.2.1 — 2026-12-04
 
 - Added resilient X profile-title and description fallbacks.

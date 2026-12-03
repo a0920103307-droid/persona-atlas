@@ -1,9 +1,10 @@
 # Development Status
 
-Updated: 2026-12-03  
+Updated: 2026-12-04  
 Product stage: **production beta**  
-Primary product: **social-profile browser extension**  
-Fallback product: **fixed questionnaire and pair comparison**
+Primary acquisition: **mobile Web Paste Mode**  
+Power-user capture: **Chrome/Edge social-profile extension**  
+Growth loop: **consent-based social pair comparison**
 
 ## Live infrastructure
 
@@ -11,7 +12,7 @@ Fallback product: **fixed questionnaire and pair comparison**
 - [x] Public GitHub repository:
   `https://github.com/a0920103307-droid/persona-atlas`
 - [x] GitHub Actions test/package workflow passing.
-- [x] GitHub `v0.2.1` release with extension ZIP asset.
+- [x] GitHub `v0.3.0` release with extension ZIP asset.
 - [x] Chrome Web Store image pack prepared at 1280×800, 440×280, and
   1400×560.
 - [x] Cloudflare Pages project: `persona-atlas`
@@ -41,6 +42,18 @@ Fallback product: **fixed questionnaire and pair comparison**
 - [x] Clean-profile installation from the GitHub release ZIP.
 - [x] Synthetic X extension preview, consent, capture, result, and deletion E2E.
 
+## Web Paste Mode and pair cards
+
+- [x] Public mobile-first `/paste.html` form.
+- [x] Accepts 3–10 visible posts plus optional bio.
+- [x] Uses the same D1/AI pipeline as extension captures.
+- [x] Pair invite creation from an analyzed social persona.
+- [x] Invite recipient can complete the flow without installing the extension.
+- [x] Pair comparison exposes only names, archetypes, and rounded axes—not posts.
+- [x] 1080×1350 downloadable pair card.
+- [x] Deleting either source capture invalidates the comparison.
+- [x] D1 migration `0003_social_pair_invites.sql` applied.
+
 ## Secondary questionnaire flow
 
 - [x] English-first default interface.
@@ -57,7 +70,7 @@ comparisons that need a common input.
 
 ## Validation
 
-- [x] `npm test`: 30/30 passed.
+- [x] `npm test`: 32/32 passed.
 - [x] JavaScript syntax checks passed.
 - [x] Cloudflare Worker dry-run passed.
 - [x] Public Pages health: D1 connected and live AI enabled.
@@ -68,6 +81,9 @@ comparisons that need a common input.
 - [x] Social capture deletion returned `404` on the next read.
 - [x] Extension-origin CORS preflight returned `204`.
 - [x] Mobile social result visual QA captured.
+- [x] Public Web Paste → AI card → pair invite → friend Web Paste → pair card
+  E2E completed.
+- [x] Both captures returned `404` after deletion.
 
 ## Open launch work
 
@@ -90,7 +106,8 @@ comparisons that need a common input.
   DOM changes.
 - Social profile analysis is not a scientific psychometric assessment.
 - Payments are not live.
-- Pair analysis still uses the fixed questionnaire fallback.
+- Social pair comparison is free and deterministic; the deeper paid report is
+  not implemented yet.
 - Public support and incident response are not yet staffed.
 
 ## Immediate priorities

@@ -1,12 +1,14 @@
 import { ARCHETYPES, AXES, AXIS_IDS } from "./data.js";
 import {
   analyzeSocialCapture,
+  compareSocialPair,
+  createSocialPairInvite,
   deleteSocialCapture,
   fetchSocialCapture,
   sendRemoteEvent,
 } from "./api.js";
 import { ensureSessionId, trackEvent } from "./analytics.js";
-import { downloadPersonaCard } from "./card.js";
+import { downloadPersonaCard, downloadSocialPairCard } from "./card.js";
 
 const copy = {
   en: {
@@ -22,6 +24,13 @@ const copy = {
     deleted: "Profile snapshot deleted.",
     deleteConfirm: "Delete this captured profile and analysis permanently?",
     download: "Persona card downloaded.",
+    pairCreate: "Create pair invite",
+    pairWaiting: "Creating a consent link…",
+    pairReady: "Pair invite ready.",
+    pairCopied: "Pair invite copied.",
+    pairCompareWaiting: "Comparing the two consented personas…",
+    pairCompareError: "The pair comparison could not be completed.",
+    pairDownloaded: "Pair card downloaded.",
   },
   "zh-Hant": {
     title: (name) => `${name} 的社群訊號卡`,
@@ -35,6 +44,13 @@ const copy = {
     deleted: "個人頁面快照已刪除。",
     deleteConfirm: "要永久刪除這份快照與分析嗎？",
     download: "人格卡已下載。",
+    pairCreate: "建立雙人邀請",
+    pairWaiting: "正在建立同意連結…",
+    pairReady: "雙人邀請已建立。",
+    pairCopied: "雙人邀請已複製。",
+    pairCompareWaiting: "正在比對兩份已同意的社交人格…",
+    pairCompareError: "目前無法完成雙人對比。",
+    pairDownloaded: "雙人對比卡已下載。",
   },
 };
 
@@ -62,12 +78,27 @@ const elements = {
   work: document.querySelector("#social-work"),
   download: document.querySelector("#download-social-card"),
   delete: document.querySelector("#delete-capture"),
+  pairInvite: document.querySelector("#social-pair-invite"),
+  createPair: document.querySelector("#create-pair-invite"),
+  pairStatus: document.querySelector("#pair-status"),
+  pairOutput: document.querySelector("#pair-invite-output"),
+  pairUrl: document.querySelector("#pair-invite-url"),
+  copyPair: document.querySelector("#copy-pair-invite"),
+  sharePair: document.querySelector("#share-pair-invite"),
+  pairResult: document.querySelector("#social-pair-result"),
+  pairTitle: document.querySelector("#social-pair-title"),
+  pairSummary: document.querySelector("#social-pair-summary"),
+  pairAxes: document.querySelector("#social-pair-axes"),
+  downloadPair: document.querySelector("#download-social-pair"),
   toast: document.querySelector("#social-toast"),
 };
 
-const captureId = new URL(location.href).searchParams.get("capture");
+const search = new URL(location.href).searchParams;
+const captureId = search.get("capture");
+const pairToken = search.get("pair") || "";
 let capture = null;
 let analysis = null;
+let pair = null;
 let locale = localStorage.getItem("persona-atlas-language") || "en";
 let deleteToken = "";
 
@@ -155,7 +186,85 @@ function renderAnalysis() {
   elements.love.textContent = analysis.narrative.love;
   elements.work.textContent = analysis.narrative.work;
   elements.result.hidden = false;
+  elements.pairInvite.hidden = false;
   setTextLabels();
+}
+
+function pairCopy(band) {
+  const languageCode = language();
+  const copyByBand = {
+    aligned: {
+      en: "Similar operating signals. The shorthand comes easily; the blind spots can rhyme too.",
+      "zh-Hant": "你們的訊號相近，默契通常來得快，但盲點也可能彼此呼應。",
+    },
+    complementary: {
+      en: "Different edges that can balance each other. Name the rhythm before assuming it.",
+      "zh-Hant": "不同的邊緣可以互補，但先把節奏說清楚，別急著假設對方懂。",
+    },
+    contrast: {
+      en: "Different operating systems. Clear expectations will matter more than guessing.",
+      "zh-Hant": "你們的運作方式差異較大，清楚說明期待比互相猜測更重要。",
+    },
+  };
+  return copyByBand[band]?.[languageCode] || copyByBand.complementary[languageCode];
+}
+
+function renderPair() {
+  if (!pair) return;
+  const languageCode = language();
+  elements.pairTitle.textContent = `${pair.owner.displayName || "You"} × ${pair.friend.displayName || "Friend"}`;
+  elements.pairSummary.textContent = pairCopy(pair.band);
+  elements.pairAxes.replaceChildren(
+    ...pair.axes.map((axis) => {
+      const row = document.createElement("article");
+      row.className = "pair-axis-row";
+      const labels = AXES[axis.key][languageCode];
+      const low = document.createElement("span");
+      low.textContent = labels[0];
+      const line = document.createElement("div");
+      line.className = "pair-axis-line";
+      const ownerMarker = document.createElement("i");
+      ownerMarker.style.left = `${axis.ownerScore}%`;
+      ownerMarker.title = `${pair.owner.displayName || "You"}: ${axis.ownerScore}`;
+      const friendMarker = document.createElement("b");
+      friendMarker.style.left = `${axis.friendScore}%`;
+      friendMarker.title = `${pair.friend.displayName || "Friend"}: ${axis.friendScore}`;
+      line.append(ownerMarker, friendMarker);
+      const high = document.createElement("span");
+      high.textContent = labels[1];
+      const meta = document.createElement("small");
+      meta.className = "pair-axis-meta";
+      meta.textContent =
+        languageCode === "en"
+          ? `${axis.band} · ${axis.gap} point gap`
+          : `${axis.band === "aligned" ? "接近" : axis.band === "complementary" ? "互補" : "差異明顯"} · 差距 ${axis.gap} 分`;
+      row.append(low, line, high, meta);
+      return row;
+    }),
+  );
+  elements.pairResult.hidden = false;
+  elements.downloadPair.hidden = false;
+}
+
+async function comparePairIfInvited() {
+  if (!pairToken || !analysis) return;
+  elements.pairStatus.textContent = t().pairCompareWaiting;
+  try {
+    const result = await compareSocialPair(
+      pairToken,
+      captureId,
+      ensureSessionId(localStorage),
+    );
+    pair = result.pair;
+    renderPair();
+    elements.pairInvite.hidden = true;
+    track("social_pair_completed", {
+      locale: language(),
+      source: "pair",
+    });
+  } catch {
+    elements.pairStatus.textContent = t().pairCompareError;
+  }
 }
 
 function setTextLabels() {
@@ -196,6 +305,7 @@ elements.locale.addEventListener("click", () => {
   localStorage.setItem("persona-atlas-language", locale);
   renderMeta();
   if (analysis) renderAnalysis();
+  if (pair) renderPair();
 });
 
 elements.analyze.addEventListener("click", async () => {
@@ -207,6 +317,7 @@ elements.analyze.addEventListener("click", async () => {
     analysis = result.analysis;
     elements.status.textContent = t().ready;
     renderAnalysis();
+    await comparePairIfInvited();
     track("social_persona_generated", {
       locale: language(),
       source: "result",
@@ -220,6 +331,58 @@ elements.analyze.addEventListener("click", async () => {
   }
 });
 
+elements.createPair.addEventListener("click", async () => {
+  if (!analysis) return;
+  elements.createPair.disabled = true;
+  elements.pairStatus.textContent = t().pairWaiting;
+  try {
+    const result = await createSocialPairInvite(
+      captureId,
+      ensureSessionId(localStorage),
+    );
+    elements.pairUrl.value = result.inviteUrl;
+    elements.pairOutput.hidden = false;
+    elements.pairStatus.textContent = t().pairReady;
+    track("social_pair_invite_created", {
+      locale: language(),
+      source: "result",
+      archetypeId: analysis.archetypeId,
+    });
+  } catch {
+    elements.pairStatus.textContent = t().pairCompareError;
+    elements.createPair.disabled = false;
+  }
+});
+
+elements.copyPair.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(elements.pairUrl.value);
+    showToast(t().pairCopied);
+  } catch {
+    elements.pairUrl.select();
+    showToast(t().pairCopied);
+  }
+});
+
+elements.sharePair.addEventListener("click", async () => {
+  const url = elements.pairUrl.value;
+  if (!url) return;
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: "Persona Atlas pair comparison",
+        text: "Compare our social rhythm with a consent-based pair card.",
+        url,
+      });
+    } else {
+      await navigator.clipboard.writeText(url);
+      showToast(t().pairCopied);
+    }
+  } catch {
+    elements.pairUrl.select();
+  }
+});
+
 elements.download.addEventListener("click", async () => {
   if (!analysis) return;
   try {
@@ -230,6 +393,20 @@ elements.download.addEventListener("click", async () => {
       locale: language(),
     });
     showToast(t().download);
+  } catch {
+    showToast(t().error);
+  }
+});
+
+elements.downloadPair.addEventListener("click", async () => {
+  if (!pair) return;
+  try {
+    await downloadSocialPairCard({ pair, locale: language() });
+    track("social_pair_card_downloaded", {
+      locale: language(),
+      source: "pair",
+    });
+    showToast(t().pairDownloaded);
   } catch {
     showToast(t().error);
   }

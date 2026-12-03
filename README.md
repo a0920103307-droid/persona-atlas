@@ -1,9 +1,9 @@
 # Persona Atlas
 
-**English-first social persona cards, built from a profile you explicitly choose.**
+**English-first social persona cards, built from a profile or posts you explicitly choose.**
 
-Status: working production beta · Chrome/Edge extension packaged · live AI and
-D1 storage enabled · custom domain active
+Status: working production beta · mobile Web Paste Mode · Chrome/Edge extension
+· consent-based pair cards · live AI and D1 storage
 
 Production URL: <https://persona.creatorreplyai.com>  
 Extension install page: <https://persona.creatorreplyai.com/extension.html>  
@@ -12,24 +12,37 @@ Direct Cloudflare Pages URL: <https://persona-atlas-2ws.pages.dev>
 GitHub repository:
 <https://github.com/a0920103307-droid/persona-atlas>  
 GitHub release:
-<https://github.com/a0920103307-droid/persona-atlas/releases/tag/v0.2.1>
+<https://github.com/a0920103307-droid/persona-atlas/releases/tag/v0.3.0>
 
 Traditional Chinese remains available as a secondary interface. Product
 direction, outreach, launch copy, and public documentation are English-first.
 
 ## Product
 
-Persona Atlas turns a public-facing social profile into a shareable social
-persona card without asking users to complete a long questionnaire first.
+Persona Atlas turns your own public-facing social profile or a set of posts you
+paste into a shareable persona card without requiring a long questionnaire.
 
-Primary flow:
+Primary mobile flow:
+
+1. Open the Web Paste Mode.
+2. Add 3–10 recent posts and an optional bio.
+3. Review the data and confirm permission.
+4. Receive an English social persona card.
+
+Desktop fast path:
 
 1. Open your own X, Threads, Instagram, or LinkedIn profile.
 2. Click the Persona Atlas extension.
 3. Review the visible profile and recent posts the extension found.
 4. Confirm that you own the profile or have permission to analyze it.
-5. Approve the upload and receive an English social persona card.
-6. Delete the capture immediately, or let it expire after 30 days.
+5. Approve the upload and receive the same English persona output.
+
+Growth loop:
+
+1. Create a consent-based pair invite from the individual result.
+2. The other person completes Web Paste Mode or the extension flow.
+3. Both consented analyses produce a 1080×1350 social rhythm comparison card.
+4. Either person can delete their capture, which invalidates the pair link.
 
 The 48-question profile is retained as a fallback for:
 
@@ -43,6 +56,7 @@ The questionnaire is no longer the primary acquisition experience.
 ## What is live
 
 - Social profile capture for X, Threads, Instagram, and LinkedIn.
+- Mobile/desktop Web Paste Mode with no extension required.
 - User-triggered browser-extension capture only; no background scraping.
 - Visible-data preview and explicit ownership/permission consent.
 - Cloudflare D1 capture storage with a 30-day expiry.
@@ -51,6 +65,7 @@ The questionnaire is no longer the primary acquisition experience.
   love, work, and share line.
 - Downloadable persona card.
 - Immediate hard-delete for the capture and generated analysis.
+- Consent-first social-persona pair invites and downloadable pair cards.
 - Consent-first relationship invitations and five-facet pair analysis.
 - Anonymous event analytics with allowlisted properties only.
 - Privacy and terms pages in English and Traditional Chinese.
@@ -63,7 +78,7 @@ relationship success.
 
 Download the packaged extension:
 
-<https://github.com/a0920103307-droid/persona-atlas/releases/download/v0.2.1/persona-atlas-extension.zip>
+<https://github.com/a0920103307-droid/persona-atlas/releases/download/v0.3.0/persona-atlas-extension.zip>
 
 Mirror:
 
@@ -77,6 +92,10 @@ Install in Chrome or Edge:
 4. Choose **Load unpacked**.
 5. Select the unzipped extension folder.
 6. Open your own supported social profile and click the Persona Atlas icon.
+
+No-install web entry:
+
+<https://persona.creatorreplyai.com/paste.html>
 
 The extension requests only `activeTab`, `scripting`, and `storage`. It does not
 read passwords, cookies, private messages, or unrelated tabs. Platform DOM
@@ -110,6 +129,7 @@ Cloudflare or model-provider secrets.
 | Path | Purpose |
 |---|---|
 | `extension/` | Chrome/Edge Manifest V3 extension source |
+| `paste.html`, `src/paste.js` | No-install mobile entry and consented paste flow |
 | `social.html`, `src/social.js` | Social persona result experience |
 | `cloudflare/worker.js` | Pages Worker, API, AI routing, D1 writes |
 | `cloudflare/migrations/` | D1 schema |
@@ -134,6 +154,9 @@ Chrome/Edge extension
   -> delete token in URL fragment
   -> immediate hard delete or 30-day expiry
 ```
+
+The public web form uses the same capture and analysis pipeline with
+`webPaste: true`; it does not fetch a social profile in the background.
 
 The server validates platform/profile URL alignment, strips URLs and
 email-like strings from captured text, limits post count and length, caches
@@ -161,7 +184,10 @@ paid traffic.
 - [English-first go-to-market plan](13_全球推廣與首批用戶計畫.md)
 - [English launch copy bank](22_English_Launch_Copy.md)
 - [Chrome Web Store listing draft](23_Chrome_Web_Store_Listing.md)
+- [Consent-first partner kit draft](24_Partner_Kit_Draft_2026-12-04.md)
 - [v0.2.1 release notes](24_Release_Notes_v0.2.1.md)
+- [v0.3.0 release notes](25_Release_Notes_v0.3.0.md)
+- [Partner kit draft](24_Partner_Kit_Draft_2026-12-04.md)
 - [Wordware source review](02_Wordware完整原始碼研究報告.md)
 - [License boundary](03_授權與可合法重用元件清單.md)
 - [Global competitor matrix](05_競品比較矩陣.csv)

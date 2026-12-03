@@ -105,3 +105,21 @@ export async function deleteSocialCapture(id, deleteToken) {
     body: JSON.stringify({ deleteToken }),
   });
 }
+
+export async function createSocialPairInvite(captureId, sessionId) {
+  return apiFetch("/api/social-pairs", {
+    method: "POST",
+    body: JSON.stringify({ captureId, sessionId }),
+  });
+}
+
+export async function fetchSocialPair(token) {
+  return apiFetch(`/api/social-pairs/${encodeURIComponent(token)}`);
+}
+
+export async function compareSocialPair(token, captureId, sessionId) {
+  return apiFetch(`/api/social-pairs/${encodeURIComponent(token)}/compare`, {
+    method: "POST",
+    body: JSON.stringify({ captureId, sessionId }),
+  });
+}

@@ -16,6 +16,8 @@ const files = [
   "terms.en.html",
   "legal.css",
   "extension.html",
+  "paste.html",
+  "paste.css",
   "social.html",
   "social.css",
   "analytics.html",

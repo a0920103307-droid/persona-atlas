@@ -1,7 +1,7 @@
 {
   "name": "Persona Atlas | Social Persona Cards",
   "short_name": "Persona Atlas",
-  "description": "Turn the social profile you choose into an English-first persona card with explicit consent.",
+  "description": "Create a consent-first social persona card from your own profile or pasted posts, then compare rhythms with a friend.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

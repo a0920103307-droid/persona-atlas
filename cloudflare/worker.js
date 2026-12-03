@@ -1,10 +1,11 @@
-import { ARCHETYPES, FACETS, RELATIONSHIP_TYPES } from "../src/data.js";
+import { ARCHETYPES, AXIS_IDS, FACETS, RELATIONSHIP_TYPES } from "../src/data.js";
 import { getArchetypeForScores } from "../src/scoring.js";
 
 const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const SOCIAL_PAIR_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const AI_CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const SOCIAL_CAPTURE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
-const MAX_JSON_BYTES = 12_000;
+const MAX_JSON_BYTES = 24_000;
 const SOCIAL_PLATFORMS = new Set(["x", "threads", "instagram", "linkedin"]);
 
 const ALLOWED_EVENTS = new Set([
@@ -27,6 +28,11 @@ const ALLOWED_EVENTS = new Set([
   "ai_narrative_generated",
   "social_capture_opened",
   "social_persona_generated",
+  "web_paste_started",
+  "web_paste_submitted",
+  "social_pair_invite_created",
+  "social_pair_completed",
+  "social_pair_card_downloaded",
 ]);
 
 const ALLOWED_PROPERTY_KEYS = new Set([
@@ -205,31 +211,35 @@ function sanitizePost(text) {
     .slice(0, 1_200);
 }
 
-function validateSocialCapture(body) {
+function validateSocialCapture(body, siteOrigin = "https://persona.creatorreplyai.com") {
   if (!SOCIAL_PLATFORMS.has(body?.platform)) throw new Error("invalid_platform");
   if (body?.consent !== true) throw new Error("consent_required");
   let profileUrl;
-  try {
-    profileUrl = new URL(String(body.profileUrl || ""));
-  } catch {
-    throw new Error("invalid_profile_url");
-  }
-  if (profileUrl.protocol !== "https:") throw new Error("invalid_profile_url");
-  const host = profileUrl.hostname.replace(/^www\./, "");
-  const hosts = {
-    x: ["x.com", "twitter.com"],
-    threads: ["threads.net", "threads.com"],
-    instagram: ["instagram.com"],
-    linkedin: ["linkedin.com"],
-  };
-  if (!hosts[body.platform].some((allowed) => host === allowed || host.endsWith(`.${allowed}`))) {
-    throw new Error("platform_url_mismatch");
+  if (body?.webPaste === true) {
+    profileUrl = new URL("/paste.html", siteOrigin);
+  } else {
+    try {
+      profileUrl = new URL(String(body.profileUrl || ""));
+    } catch {
+      throw new Error("invalid_profile_url");
+    }
+    if (profileUrl.protocol !== "https:") throw new Error("invalid_profile_url");
+    const host = profileUrl.hostname.replace(/^www\./, "");
+    const hosts = {
+      x: ["x.com", "twitter.com"],
+      threads: ["threads.net", "threads.com"],
+      instagram: ["instagram.com"],
+      linkedin: ["linkedin.com"],
+    };
+    if (!hosts[body.platform].some((allowed) => host === allowed || host.endsWith(`.${allowed}`))) {
+      throw new Error("platform_url_mismatch");
+    }
   }
   const posts = (Array.isArray(body.posts) ? body.posts : [])
     .map(sanitizePost)
     .filter((post) => post.length >= 12)
     .slice(0, 20);
-  if (posts.length < 1) throw new Error("posts_required");
+  if (posts.length < (body?.webPaste === true ? 3 : 1)) throw new Error("posts_required");
   const totalLength = posts.reduce((sum, post) => sum + post.length, 0);
   if (totalLength > 18_000) throw new Error("capture_too_large");
   return {
@@ -277,7 +287,7 @@ function socialSignals(posts) {
 
 async function handleCreateSocialCapture(request, env) {
   const body = await readJson(request);
-  const capture = validateSocialCapture(body);
+  const capture = validateSocialCapture(body, new URL(request.url).origin);
   const id = crypto.randomUUID().replaceAll("-", "");
   const deleteToken = crypto.randomUUID();
   const now = Date.now();
@@ -312,6 +322,14 @@ async function handleCreateSocialCapture(request, env) {
 
 async function cleanupExpiredSocialCaptures(env) {
   const now = Date.now();
+  await env.PERSONA_DB.prepare(
+    `DELETE FROM persona_social_pair_invites
+     WHERE expires_at <= ?1
+        OR owner_capture_id IN (
+          SELECT id FROM persona_social_captures
+          WHERE expires_at <= ?1 OR deleted_at IS NOT NULL
+        )`,
+  ).bind(now).run();
   await env.PERSONA_DB.prepare(
     `DELETE FROM persona_social_analyses
      WHERE capture_id IN (
@@ -358,6 +376,9 @@ async function handleDeleteSocialCapture(request, id, env) {
   if (!existing) return json({ error: "capture_not_found_or_unauthorized" }, 404);
   const deletedAt = new Date().toISOString();
   await env.PERSONA_DB.batch([
+    env.PERSONA_DB.prepare(
+      "DELETE FROM persona_social_pair_invites WHERE owner_capture_id = ?1",
+    ).bind(id),
     env.PERSONA_DB.prepare("DELETE FROM persona_social_analyses WHERE capture_id = ?1").bind(id),
     env.PERSONA_DB.prepare("DELETE FROM persona_social_captures WHERE id = ?1").bind(id),
   ]);
@@ -482,6 +503,143 @@ async function handleAnalyzeSocialCapture(request, id, env) {
   } catch {
     return json({ error: "social_analysis_failed" }, 503);
   }
+}
+
+function socialPairBand(gap) {
+  if (gap <= 10) return "aligned";
+  if (gap <= 24) return "complementary";
+  return "contrast";
+}
+
+function compareSocialAnalyses(owner, friend) {
+  const axes = AXIS_IDS.map((key) => {
+    const ownerScore = Math.round(Number(owner.scores[key]) || 0);
+    const friendScore = Math.round(Number(friend.scores[key]) || 0);
+    const gap = Math.abs(ownerScore - friendScore);
+    return {
+      key,
+      ownerScore,
+      friendScore,
+      gap,
+      band: socialPairBand(gap),
+    };
+  });
+  const averageGap =
+    axes.reduce((sum, axis) => sum + axis.gap, 0) / Math.max(1, axes.length);
+  return {
+    band: socialPairBand(averageGap),
+    averageGap: Math.round(averageGap),
+    axes,
+    owner: {
+      displayName: owner.displayName,
+      handle: owner.handle,
+      platform: owner.platform,
+      archetypeId: owner.archetypeId,
+      confidence: owner.confidence,
+    },
+    friend: {
+      displayName: friend.displayName,
+      handle: friend.handle,
+      platform: friend.platform,
+      archetypeId: friend.archetypeId,
+      confidence: friend.confidence,
+    },
+  };
+}
+
+async function loadSocialAnalysis(captureId, env) {
+  if (!/^[a-f0-9]{32}$/.test(captureId || "")) return null;
+  const row = await env.PERSONA_DB.prepare(
+    `SELECT a.analysis_json
+     FROM persona_social_captures c
+     JOIN persona_social_analyses a ON a.capture_id = c.id
+     WHERE c.id = ?1
+       AND c.deleted_at IS NULL
+       AND c.expires_at > ?2
+       AND a.expires_at > ?2`,
+  ).bind(captureId, Date.now()).first();
+  if (!row) return null;
+  return JSON.parse(row.analysis_json);
+}
+
+async function handleCreateSocialPair(request, env) {
+  const body = await readJson(request);
+  if (!validateSessionId(body.sessionId)) return json({ error: "invalid_session" }, 400);
+  const owner = await loadSocialAnalysis(body.captureId, env);
+  if (!owner) return json({ error: "analysis_unavailable" }, 404);
+  const token = crypto.randomUUID().replaceAll("-", "");
+  const now = Date.now();
+  const expiresAt = now + SOCIAL_PAIR_TTL_MS;
+  await env.PERSONA_DB.prepare(
+    `INSERT INTO persona_social_pair_invites
+      (token, owner_capture_id, created_at, expires_at)
+     VALUES (?1, ?2, ?3, ?4)`,
+  ).bind(token, body.captureId, new Date(now).toISOString(), expiresAt).run();
+  const siteOrigin = env.PUBLIC_SITE_URL || new URL(request.url).origin;
+  return json({
+    token,
+    expiresAt: new Date(expiresAt).toISOString(),
+    inviteUrl: `${siteOrigin}/paste.html?pair=${token}`,
+  }, 201);
+}
+
+async function handleGetSocialPair(token, env) {
+  if (!/^[a-f0-9]{32}$/.test(token || "")) return json({ error: "invalid_pair" }, 400);
+  await cleanupExpiredSocialCaptures(env);
+  const row = await env.PERSONA_DB.prepare(
+    `SELECT i.expires_at, a.analysis_json
+     FROM persona_social_pair_invites i
+     JOIN persona_social_captures c ON c.id = i.owner_capture_id
+     JOIN persona_social_analyses a ON a.capture_id = c.id
+     WHERE i.token = ?1
+       AND i.expires_at > ?2
+       AND c.deleted_at IS NULL
+       AND c.expires_at > ?2
+       AND a.expires_at > ?2`,
+  ).bind(token, Date.now()).first();
+  if (!row) return json({ error: "pair_unavailable" }, 404);
+  const owner = JSON.parse(row.analysis_json);
+  return json({
+    pair: {
+      token,
+      owner: {
+        displayName: owner.displayName,
+        handle: owner.handle,
+        platform: owner.platform,
+        archetypeId: owner.archetypeId,
+      },
+    },
+    expiresAt: new Date(Number(row.expires_at)).toISOString(),
+  });
+}
+
+async function handleCompareSocialPair(request, token, env) {
+  if (!/^[a-f0-9]{32}$/.test(token || "")) return json({ error: "invalid_pair" }, 400);
+  const body = await readJson(request);
+  if (!validateSessionId(body.sessionId)) return json({ error: "invalid_session" }, 400);
+  if (!/^[a-f0-9]{32}$/.test(body.captureId || "")) {
+    return json({ error: "invalid_capture" }, 400);
+  }
+  await cleanupExpiredSocialCaptures(env);
+  const invite = await env.PERSONA_DB.prepare(
+    "SELECT owner_capture_id FROM persona_social_pair_invites WHERE token = ?1 AND expires_at > ?2",
+  ).bind(token, Date.now()).first();
+  if (!invite) return json({ error: "pair_unavailable" }, 404);
+  if (invite.owner_capture_id === body.captureId) {
+    return json({ error: "invite_requires_another_person" }, 409);
+  }
+  const [owner, friend] = await Promise.all([
+    loadSocialAnalysis(invite.owner_capture_id, env),
+    loadSocialAnalysis(body.captureId, env),
+  ]);
+  if (!owner || !friend) return json({ error: "analysis_unavailable" }, 404);
+  return json({
+    ok: true,
+    pair: {
+      token,
+      ...compareSocialAnalyses(owner, friend),
+    },
+  });
 }
 
 async function handleCreateInvite(request, env) {
@@ -828,7 +986,7 @@ async function api(request, env) {
       storage: env.PERSONA_DB ? "d1" : "missing",
       liveAi: Boolean(env.DEEPSEEK_API_KEY) && env.ALLOW_LIVE_AI === "1",
       model: env.DEEPSEEK_MODEL || "deepseek-flash",
-      version: "2026-12-03.p1",
+      version: "2026-12-04.p2",
     });
   }
   if (url.pathname === "/api/ai/status") return handleAiStatus(env);
@@ -850,6 +1008,20 @@ async function api(request, env) {
   );
   if (analyzeCaptureMatch && request.method === "POST") {
     return handleAnalyzeSocialCapture(request, analyzeCaptureMatch[1], env);
+  }
+
+  if (url.pathname === "/api/social-pairs" && request.method === "POST") {
+    return handleCreateSocialPair(request, env);
+  }
+  const socialPairMatch = url.pathname.match(/^\/api\/social-pairs\/([a-f0-9]{32})$/);
+  if (socialPairMatch && request.method === "GET") {
+    return handleGetSocialPair(socialPairMatch[1], env);
+  }
+  const compareSocialPairMatch = url.pathname.match(
+    /^\/api\/social-pairs\/([a-f0-9]{32})\/compare$/,
+  );
+  if (compareSocialPairMatch && request.method === "POST") {
+    return handleCompareSocialPair(request, compareSocialPairMatch[1], env);
   }
 
   const inviteMatch = url.pathname.match(/^\/api\/invites\/([^/]+)$/);
@@ -891,4 +1063,9 @@ export default {
   },
 };
 
-export { parseSocialAi, socialSignals, validateSocialCapture };
+export {
+  compareSocialAnalyses,
+  parseSocialAi,
+  socialSignals,
+  validateSocialCapture,
+};

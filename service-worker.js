@@ -1,4 +1,4 @@
-const CACHE_NAME = "persona-atlas-p0-v3";
+const CACHE_NAME = "persona-atlas-p0-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -21,7 +21,10 @@ const APP_SHELL = [
   "./social.html",
   "./social.css",
   "./extension.html",
+  "./paste.html",
+  "./paste.css",
   "./src/social.js",
+  "./src/paste.js",
 ];
 
 self.addEventListener("install", (event) => {

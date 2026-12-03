@@ -1,8 +1,8 @@
 # Persona Atlas Social Extension
 
 Production implementation and release record  
-Version: 0.2.1  
-Updated: 2026-12-03
+Version: 0.3.0  
+Updated: 2026-12-04
 
 ## 1. Product definition
 
@@ -10,13 +10,15 @@ Persona Atlas is an English-first social persona product. The primary user
 journey is:
 
 ```text
-Open your own social profile
-  -> click the extension
+Open Web Paste Mode and add 3–10 posts
+  or open your own social profile with the extension
   -> review the visible data
   -> confirm ownership/permission
   -> send the consented capture
   -> generate a social persona card
-  -> download or share the card
+  -> create a consent-based pair invite
+  -> friend pastes or captures their own persona
+  -> download the social rhythm pair card
   -> delete immediately or after the 30-day retention period
 ```
 
@@ -46,7 +48,7 @@ support matrix and a beta warning rather than claiming permanent compatibility.
 - GitHub repository:
   <https://github.com/a0920103307-droid/persona-atlas>
 - GitHub release:
-  <https://github.com/a0920103307-droid/persona-atlas/releases/tag/v0.2.1>
+  <https://github.com/a0920103307-droid/persona-atlas/releases/tag/v0.3.0>
 - Public download:
   <https://persona.creatorreplyai.com/downloads/persona-atlas-extension.zip>
 - Browser support: Chrome and Edge, Manifest V3, minimum Chrome 120.
@@ -105,6 +107,9 @@ The extension does not request:
 | `GET /api/captures/:id` | Read a non-deleted, non-expired capture |
 | `POST /api/captures/:id/analyze` | Generate or fetch cached persona analysis |
 | `DELETE /api/captures/:id` | Hard-delete capture and analysis using delete token |
+| `POST /api/social-pairs` | Create a consent-based social pair invite |
+| `GET /api/social-pairs/:token` | Read limited inviter context |
+| `POST /api/social-pairs/:token/compare` | Compare two analyzed captures |
 | `POST /api/invites` | Create consent-first relationship invite |
 | `POST /api/invites/:token` | Record recipient consent |
 | `POST /api/invites/:token/revoke` | Revoke an invite |

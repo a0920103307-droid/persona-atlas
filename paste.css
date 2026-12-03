@@ -1,0 +1,333 @@
+.paste-page {
+  background:
+    radial-gradient(circle at 10% 12%, rgba(241, 199, 91, 0.22), transparent 26rem),
+    radial-gradient(circle at 90% 58%, rgba(47, 116, 104, 0.16), transparent 32rem),
+    var(--paper);
+}
+
+.paste-main {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(38px, 7vw, 82px) 0 70px;
+}
+
+.paste-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.62fr);
+  gap: clamp(34px, 7vw, 88px);
+  align-items: start;
+}
+
+.paste-page .brand-copy strong {
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.paste-page .brand {
+  gap: 8px;
+}
+
+.paste-page .pill-button {
+  min-width: auto;
+  padding: 9px 14px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.paste-copy h1 {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(52px, 7vw, 94px);
+  letter-spacing: -0.045em;
+}
+
+.paste-copy .lead {
+  max-width: 680px;
+  margin: 25px 0 0;
+  color: var(--ink-soft);
+  font-size: clamp(17px, 2vw, 21px);
+}
+
+.paste-form {
+  display: grid;
+  gap: 22px;
+  margin-top: 34px;
+  padding: clamp(22px, 4vw, 34px);
+  background: rgba(255, 250, 240, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.paste-fields,
+.paste-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.two-column {
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.paste-form label > span,
+.paste-form legend {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.paste-form small {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.paste-form input,
+.paste-form select,
+.paste-form textarea {
+  width: 100%;
+  padding: 13px 14px;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  outline: none;
+}
+
+.paste-form input:focus,
+.paste-form select:focus,
+.paste-form textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(47, 116, 104, 0.13);
+}
+
+.paste-form textarea {
+  resize: vertical;
+}
+
+.paste-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field-help {
+  margin: 7px 0 12px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.post-fields {
+  display: grid;
+  gap: 10px;
+}
+
+.post-field {
+  position: relative;
+}
+
+.post-field textarea {
+  min-height: 88px;
+  padding-right: 46px;
+}
+
+.remove-post {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: var(--ink-soft);
+  background: rgba(23, 34, 31, 0.06);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.add-post {
+  margin-top: 10px;
+  padding: 8px 0;
+  color: var(--teal);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.consent-box {
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 15px;
+  background: var(--teal-soft);
+  border-radius: 15px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.consent-box input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+}
+
+.paste-submit {
+  width: 100%;
+}
+
+.pair-context {
+  margin-top: 25px;
+  padding: 18px 20px;
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 18px;
+}
+
+.pair-context span {
+  color: var(--yellow);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+}
+
+.pair-context strong {
+  display: block;
+  margin-top: 7px;
+  font-family: var(--serif);
+  font-size: 24px;
+}
+
+.pair-context p {
+  margin: 6px 0 0;
+  color: rgba(255, 250, 240, 0.76);
+  font-size: 13px;
+}
+
+.paste-side {
+  position: sticky;
+  top: 98px;
+  display: grid;
+  gap: 18px;
+}
+
+.paste-sample {
+  min-height: 520px;
+  padding: 32px;
+  color: var(--white);
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.06), transparent 45%),
+    var(--teal);
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+}
+
+.paste-sample > span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.paste-sample > p {
+  margin: 120px 0 12px;
+  color: rgba(255, 250, 240, 0.66);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.paste-sample h2 {
+  margin: 0;
+  font-size: clamp(54px, 7vw, 80px);
+}
+
+.paste-sample blockquote {
+  margin: 18px 0 32px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.paste-axes {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.paste-axes i {
+  position: relative;
+  height: 3px;
+  background: rgba(255, 250, 240, 0.25);
+  border-radius: 99px;
+}
+
+.paste-axes i::after {
+  position: absolute;
+  top: 50%;
+  left: 58%;
+  width: 13px;
+  height: 13px;
+  background: var(--coral);
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.paste-note {
+  padding: 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.paste-note p {
+  margin: 7px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+@media (max-width: 860px) {
+  .paste-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .paste-side {
+    position: static;
+  }
+
+  .paste-sample {
+    min-height: 330px;
+  }
+
+  .paste-sample > p {
+    margin-top: 48px;
+  }
+}
+
+@media (max-width: 620px) {
+  .paste-main {
+    width: calc(100% - 28px);
+    padding-top: 30px;
+  }
+
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .paste-copy h1 {
+    font-size: clamp(48px, 15vw, 68px);
+  }
+
+  .paste-form {
+    padding: 18px;
+    border-radius: 22px;
+  }
+}

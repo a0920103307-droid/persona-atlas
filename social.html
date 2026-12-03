@@ -10,8 +10,8 @@
     <title>Social Persona｜Persona Atlas</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=0.2.0" />
-    <link rel="stylesheet" href="./social.css?v=0.2.0" />
+    <link rel="stylesheet" href="./styles.css?v=20261204b" />
+    <link rel="stylesheet" href="./social.css?v=20261204b" />
   </head>
   <body>
     <header class="site-header">
@@ -84,6 +84,40 @@
               <p id="social-work"></p>
             </article>
           </div>
+
+          <section id="social-pair-invite" class="social-pair-invite">
+            <div>
+              <p class="eyebrow">PAIR COMPARISON · FREE</p>
+              <h2>See the rhythm between you.</h2>
+              <p>
+                Create a consent link. Your friend can paste their own posts or
+                use the extension—no installation is required for the web flow.
+              </p>
+            </div>
+            <button id="create-pair-invite" class="primary-button" type="button">
+              <span>Create pair invite</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <p id="pair-status" class="microcopy" aria-live="polite"></p>
+            <div id="pair-invite-output" class="pair-invite-output" hidden>
+              <input id="pair-invite-url" type="text" readonly />
+              <button id="copy-pair-invite" class="secondary-button" type="button">Copy invite</button>
+              <button id="share-pair-invite" class="secondary-button" type="button">Share invite</button>
+            </div>
+          </section>
+
+          <section id="social-pair-result" class="social-pair-result" hidden>
+            <div class="pair-result-head">
+              <p class="eyebrow">CONSENTED PAIR COMPARISON</p>
+              <h2 id="social-pair-title"></h2>
+              <p id="social-pair-summary"></p>
+            </div>
+            <div id="social-pair-axes" class="pair-axis-list"></div>
+            <button id="download-social-pair" class="secondary-button" type="button">
+              Download pair card
+            </button>
+          </section>
+
           <div class="social-actions">
             <button id="download-social-card" class="secondary-button" type="button">
               Download persona card
@@ -107,10 +141,10 @@
         <a href="./privacy.en.html">Privacy</a>
         <a href="./terms.en.html">Terms</a>
       </nav>
-      <p>© 2026 PERSONA ATLAS · SOCIAL PERSONA P1</p>
+      <p>© 2026 PERSONA ATLAS · SOCIAL PERSONA P2</p>
     </footer>
 
     <div id="social-toast" class="toast" role="status" aria-live="polite" hidden></div>
-    <script type="module" src="./src/social.js?v=0.2.0"></script>
+    <script type="module" src="./src/social.js?v=20261204b"></script>
   </body>
 </html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Paste three to ten posts and generate an English-first social persona card without installing an extension."
+    />
+    <meta name="theme-color" content="#f6f1e6" />
+    <title>Web Paste Mode｜Persona Atlas</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css?v=20261204b" />
+    <link rel="stylesheet" href="./paste.css?v=20261204b" />
+  </head>
+  <body class="paste-page">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-copy">
+          <strong>PERSONA ATLAS</strong>
+          <small>WEB PASTE MODE</small>
+        </span>
+      </a>
+      <a class="pill-button" href="./extension.html">Install extension</a>
+    </header>
+
+    <main class="paste-main">
+      <section class="paste-layout">
+        <div class="paste-copy">
+          <p class="eyebrow">NO INSTALL · WORKS ON MOBILE</p>
+          <h1>Paste your posts.<br />See the pattern.</h1>
+          <p class="lead">
+            Add three to ten recent posts and a short bio. Persona Atlas will
+            return the same English social persona card as the extension.
+          </p>
+
+          <div id="pair-context" class="pair-context" hidden>
+            <span>PAIR COMPARISON</span>
+            <strong id="pair-context-title"></strong>
+            <p id="pair-context-body"></p>
+          </div>
+
+          <form id="paste-form" class="paste-form">
+            <div class="paste-fields two-column">
+              <label>
+                <span>Your display name</span>
+                <input id="paste-name" name="displayName" type="text" maxlength="100" autocomplete="nickname" placeholder="Avery" required />
+              </label>
+              <label>
+                <span>Handle <small>optional</small></span>
+                <input id="paste-handle" name="handle" type="text" maxlength="80" autocomplete="username" placeholder="@avery" />
+              </label>
+            </div>
+
+            <label>
+              <span>Where are these posts from?</span>
+              <select id="paste-platform" name="platform">
+                <option value="x">X / Twitter</option>
+                <option value="threads">Threads</option>
+                <option value="instagram">Instagram</option>
+                <option value="linkedin">LinkedIn</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Short profile bio <small>optional</small></span>
+              <textarea id="paste-bio" rows="3" maxlength="600" placeholder="Designer, community builder, compulsive note-taker."></textarea>
+            </label>
+
+            <fieldset>
+              <legend>Recent posts</legend>
+              <p class="field-help">
+                Add 3–10 posts. Remove links, private messages, names, and
+                anything you do not have permission to use.
+              </p>
+              <div id="post-fields" class="post-fields"></div>
+              <button id="add-post" class="add-post" type="button">+ Add another post</button>
+            </fieldset>
+
+            <label class="consent-box">
+              <input id="paste-consent" type="checkbox" required />
+              <span>
+                I own these posts, or I have permission to analyze them. I
+                understand the text will be processed by AI, expires after 30
+                days, and can be deleted immediately.
+              </span>
+            </label>
+
+            <button id="paste-submit" class="primary-button paste-submit" type="submit">
+              <span>Create my persona card</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <p id="paste-status" class="microcopy" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <aside class="paste-side">
+          <div class="paste-sample">
+            <span>WHAT YOU GET</span>
+            <p>01 / SOCIAL SIGNAL</p>
+            <h2>Muse</h2>
+            <blockquote>
+              “Makes a map, names the tension, and still remembers to say a real
+              thank-you.”
+            </blockquote>
+            <div class="paste-axes" aria-hidden="true">
+              <span>HAVEN</span><i></i><span>STAGE</span>
+              <span>HEART</span><i></i><span>LOGIC</span>
+            </div>
+          </div>
+          <div class="paste-note">
+            <strong>Private by design</strong>
+            <p>
+              No password, cookies, or background access. Your pasted text is
+              shown only to this product’s analysis pipeline.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <p>Entertainment and self-reflection, not a psychological diagnosis.</p>
+      <nav class="footer-links">
+        <a href="./privacy.en.html">Privacy</a>
+        <a href="./terms.en.html">Terms</a>
+      </nav>
+    </footer>
+
+    <div id="paste-toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./src/paste.js?v=20261204b"></script>
+  </body>
+</html>

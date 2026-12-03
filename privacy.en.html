@@ -9,7 +9,7 @@
     />
     <title>Privacy & Data Control｜Persona Atlas</title>
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./legal.css?v=0.2.0" />
+    <link rel="stylesheet" href="./legal.css?v=20261204b" />
   </head>
   <body>
     <header>
@@ -48,6 +48,7 @@
           <li>Your chosen nickname, interface language, and relationship type.</li>
           <li>Your private atlas, including relationship data another person voluntarily shared.</li>
           <li>Social capture platform, public profile URL, display name, handle, page description, and up to 15 visible posts; the server retains these for at most 30 days.</li>
+          <li>Web Paste Mode text you submit, the selected apparent platform, and an invite token if you create a pair comparison. Pair recipients receive only the display name, handle, platform, archetype, and rounded axes—never the source posts.</li>
           <li>Password-free anonymous product events and a random session ID.</li>
         </ul>
       </section>
@@ -70,6 +71,12 @@
         <p>
           AI receives the visible profile information and posts you consent to send. Its output is entertainment and reflection, not psychological diagnosis. Captures and analyses are retained for at most 30 days by default and can be deleted immediately from the result page.
         </p>
+        <p>
+          Web Paste Mode uses only the bio and post text you submit. It does not
+          fetch the platform profile in the background. A pair invite stores a
+          random token linked to the creator’s capture until the invite or
+          capture is deleted.
+        </p>
       </section>
 
       <section>
@@ -85,9 +92,9 @@
         <ul>
           <li>Local answers and relationships remain until you delete them or clear browser storage.</li>
           <li>Social captures and AI analyses are retained for at most 30 days and become unavailable immediately after deletion.</li>
-          <li>Invite links expire seven days after creation.</li>
+          <li>Questionnaire and social-pair invite links expire seven days after creation.</li>
           <li>The local QA system retains at most the latest 1,000 events.</li>
-          <li>This build has no server-side copy or remote backup.</li>
+          <li>Social captures, analyses, and pair-invite mappings are stored in the production Cloudflare D1 service.</li>
         </ul>
       </section>
 
@@ -97,6 +104,7 @@
           <li>Export or import a validated JSON backup from the result page.</li>
           <li>Delete individual relationships from your private atlas.</li>
           <li>Delete a social capture and its AI analysis from the result page.</li>
+          <li>Delete the capture to invalidate any pair invite linked to it.</li>
           <li>Use “Clear local data” to remove product state and QA events.</li>
           <li>Delete this site’s LocalStorage, cookies, and cache in browser settings.</li>
         </ul>

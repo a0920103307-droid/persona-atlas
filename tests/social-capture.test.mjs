@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  compareSocialAnalyses,
   parseSocialAi,
   socialSignals,
   validateSocialCapture,
@@ -46,6 +47,35 @@ test("social capture strips URLs and email-like strings", () => {
   assert.doesNotMatch(capture.posts[0], /example@example\.com|https?:\/\//);
 });
 
+test("web paste accepts at least three consented posts without a platform URL", () => {
+  const capture = validateSocialCapture(
+    {
+      platform: "x",
+      webPaste: true,
+      consent: true,
+      posts: [
+        "A sufficiently long first post.",
+        "A sufficiently long second post.",
+        "A sufficiently long third post.",
+      ],
+    },
+    "https://persona.example",
+  );
+
+  assert.equal(capture.profileUrl, "https://persona.example/paste.html");
+  assert.equal(capture.posts.length, 3);
+  assert.throws(
+    () =>
+      validateSocialCapture({
+        platform: "x",
+        webPaste: true,
+        consent: true,
+        posts: ["One post.", "Two posts."],
+      }),
+    /posts_required/,
+  );
+});
+
 test("social signals remain bounded and produce a stable archetype input", () => {
   const signals = socialSignals([
     "We shared new ideas with friends and imagined what the community could become.",
@@ -57,6 +87,33 @@ test("social signals remain bounded and produce a stable archetype input", () =>
     assert.ok(score >= 0 && score <= 100);
   }
   assert.equal(signals.confidence, "low");
+});
+
+test("social pair comparison exposes bounded axes without source posts", () => {
+  const pair = compareSocialAnalyses(
+    {
+      displayName: "Avery",
+      handle: "avery",
+      platform: "x",
+      archetypeId: "muse",
+      confidence: "medium",
+      scores: { energy: 62, attention: 41, decision: 55, rhythm: 48 },
+    },
+    {
+      displayName: "Blake",
+      handle: "blake",
+      platform: "linkedin",
+      archetypeId: "operator",
+      confidence: "high",
+      scores: { energy: 47, attention: 74, decision: 38, rhythm: 66 },
+    },
+  );
+
+  assert.equal(pair.axes.length, 4);
+  assert.ok(["aligned", "complementary", "contrast"].includes(pair.band));
+  assert.equal(pair.owner.displayName, "Avery");
+  assert.equal(pair.friend.archetypeId, "operator");
+  assert.equal("posts" in pair, false);
 });
 
 test("social AI parser accepts only the required string fields", () => {

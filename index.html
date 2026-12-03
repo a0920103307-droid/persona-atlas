@@ -11,7 +11,7 @@
     <title>Persona Atlas | Social Persona Cards</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=0.2.0" />
+    <link rel="stylesheet" href="./styles.css?v=20261204b" />
   </head>
   <body>
     <header class="site-header">
@@ -40,15 +40,19 @@
           <p class="eyebrow" data-i18n="eyebrow">ENGLISH-FIRST SOCIAL PERSONA ANALYSIS</p>
           <h1 data-i18n="heroTitle">Your social profile,<br />not another questionnaire.</h1>
           <p class="hero-intro" data-i18n="heroIntro">
-            Open your own profile, review what the extension sees, and turn the
-            posts you consent to share into a shareable persona card.
+            Paste 3–10 recent posts on any phone, or let the extension capture
+            your own profile on desktop. Either way, you review and consent first.
           </p>
           <div class="hero-actions">
-            <a id="extension-link" class="primary-button" href="./extension.html">
-              <span data-i18n="extensionCta">Get the social persona extension</span>
+            <a id="paste-link" class="primary-button" href="./paste.html">
+              <span data-i18n="pasteCta">Create from pasted posts</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <button id="start-button" class="secondary-button" type="button">
+            <a id="extension-link" class="secondary-button" href="./extension.html">
+              <span data-i18n="extensionCta">Install the browser extension</span>
+              <span aria-hidden="true">⌁</span>
+            </a>
+            <button id="start-button" class="text-button" type="button">
               <span data-i18n="start">Use the 5-minute questionnaire instead</span>
               <span aria-hidden="true">↗</span>
             </button>
@@ -57,7 +61,7 @@
             </button>
           </div>
           <ul class="trust-list">
-            <li data-i18n="trustOne">You choose the profile and click capture</li>
+            <li data-i18n="trustOne">Paste on mobile or capture your own profile on desktop</li>
             <li data-i18n="trustTwo">No passwords, cookies, or background scraping</li>
             <li data-i18n="trustThree">AI reflection, not psychological diagnosis</li>
           </ul>
@@ -94,7 +98,7 @@
             <article>
               <span>01</span>
               <h3 data-i18n="howOneTitle">Capture your public signal</h3>
-              <p data-i18n="howOneBody">Open your own profile, review the visible posts, and approve exactly what the extension may analyze.</p>
+              <p data-i18n="howOneBody">Paste 3–10 posts on mobile, or open your own profile and let the extension preview it on desktop.</p>
             </article>
             <article>
               <span>02</span>
@@ -364,10 +368,10 @@
         <a href="./terms.html" data-i18n="termsLink">使用條款</a>
         <a id="qa-link" href="./analytics.html">Local QA</a>
       </nav>
-      <p>© 2026 PERSONA ATLAS · SOCIAL PERSONA P1</p>
+      <p>© 2026 PERSONA ATLAS · SOCIAL PERSONA P2</p>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-    <script type="module" src="./src/app.js?v=0.2.0"></script>
+    <script type="module" src="./src/app.js?v=20261204b"></script>
   </body>
 </html>
