@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Turn the social profile you choose into an English-first persona card."
+    />
+    <title>Social Persona｜Persona Atlas</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css?v=0.2.0" />
+    <link rel="stylesheet" href="./social.css?v=0.2.0" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-copy">
+          <strong>PERSONA ATLAS</strong>
+          <small>SOCIAL SIGNALS</small>
+        </span>
+      </a>
+      <button id="social-locale" class="pill-button" type="button">繁中</button>
+    </header>
+
+    <main class="social-main">
+      <section id="social-loading" class="social-state">
+        <p class="eyebrow">READING THE CAPTURE</p>
+        <h1>Loading your profile snapshot…</h1>
+      </section>
+
+      <section id="social-error" class="social-state" hidden>
+        <p class="eyebrow">CAPTURE UNAVAILABLE</p>
+        <h1>This profile snapshot has expired or was deleted.</h1>
+        <p>Return to the extension and capture your profile again.</p>
+        <a class="primary-button" href="./">Back to Persona Atlas</a>
+      </section>
+
+      <section id="social-ready" hidden>
+        <div class="social-intro">
+          <p class="eyebrow">YOUR CONSENTED SOCIAL SNAPSHOT</p>
+          <h1 id="social-title"></h1>
+          <p id="social-subtitle" class="lead"></p>
+          <div class="social-meta">
+            <span id="social-platform"></span>
+            <span id="social-post-count"></span>
+            <span id="social-expiry"></span>
+          </div>
+          <button id="analyze-social" class="primary-button" type="button">
+            <span>Analyze my social persona</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+          <p id="social-status" class="microcopy" aria-live="polite"></p>
+        </div>
+
+        <section id="social-result" class="social-result" hidden>
+          <div class="social-card">
+            <p id="social-archetype-label"></p>
+            <h2 id="social-archetype"></h2>
+            <p id="social-share-line"></p>
+            <div id="social-axis-list" class="axis-list"></div>
+          </div>
+          <div class="social-narrative">
+            <article>
+              <span>THE READ</span>
+              <p id="social-summary"></p>
+            </article>
+            <article>
+              <span>NATURAL EDGE</span>
+              <p id="social-strength"></p>
+            </article>
+            <article>
+              <span>WATCH FOR</span>
+              <p id="social-watch"></p>
+            </article>
+            <article>
+              <span>IN LOVE</span>
+              <p id="social-love"></p>
+            </article>
+            <article>
+              <span>AT WORK</span>
+              <p id="social-work"></p>
+            </article>
+          </div>
+          <div class="social-actions">
+            <button id="download-social-card" class="secondary-button" type="button">
+              Download persona card
+            </button>
+            <button id="delete-capture" class="text-button danger" type="button">
+              Delete this snapshot
+            </button>
+          </div>
+          <p class="disclaimer">
+            Based only on the profile and posts you explicitly chose to capture.
+            This is an entertainment and self-reflection product, not a
+            psychological diagnosis.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <p>Only user-initiated captures. No background scraping or password access.</p>
+      <nav class="footer-links">
+        <a href="./privacy.en.html">Privacy</a>
+        <a href="./terms.en.html">Terms</a>
+      </nav>
+      <p>© 2026 PERSONA ATLAS · SOCIAL PERSONA P1</p>
+    </footer>
+
+    <div id="social-toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./src/social.js?v=0.2.0"></script>
+  </body>
+</html>

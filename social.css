@@ -1,0 +1,143 @@
+.social-main {
+  width: min(980px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: clamp(44px, 8vw, 88px) 0 64px;
+}
+
+.social-state {
+  min-height: 55vh;
+  display: grid;
+  align-content: center;
+}
+
+.social-state h1,
+.social-intro h1 {
+  max-width: 850px;
+  margin: 0;
+  font-size: clamp(46px, 8vw, 84px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.social-intro-top {
+  display: grid;
+  gap: 16px;
+}
+
+.social-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0;
+}
+
+.social-meta span {
+  padding: 7px 11px;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.social-result {
+  display: grid;
+  gap: 20px;
+  margin-top: 44px;
+}
+
+.social-card {
+  padding: clamp(26px, 6vw, 52px);
+  color: var(--white);
+  background:
+    radial-gradient(circle at 90% 0, rgba(241, 199, 91, 0.3), transparent 22rem),
+    var(--teal);
+  border-radius: var(--radius-lg);
+}
+
+.social-card > p:first-child {
+  margin: 0;
+  color: var(--yellow);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+}
+
+.social-card h2 {
+  margin: 16px 0 8px;
+  font-size: clamp(44px, 8vw, 78px);
+}
+
+.social-card > p:nth-child(3) {
+  max-width: 720px;
+  margin: 0 0 28px;
+  color: rgba(255, 250, 240, 0.78);
+  font-size: 19px;
+}
+
+.social-card .axis-row {
+  background: rgba(255, 250, 240, 0.08);
+  border-color: rgba(255, 250, 240, 0.14);
+}
+
+.social-card .axis-row span {
+  color: var(--white);
+}
+
+.social-card .axis-line {
+  filter: brightness(1.2);
+}
+
+.social-card .axis-line i {
+  background: var(--white);
+  border-color: var(--ink);
+}
+
+.social-narrative {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.social-narrative article {
+  padding: 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.social-narrative article:first-child {
+  grid-column: 1 / -1;
+}
+
+.social-narrative span {
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.social-narrative p {
+  margin: 10px 0 0;
+}
+
+.social-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+@media (max-width: 680px) {
+  .social-narrative {
+    grid-template-columns: 1fr;
+  }
+
+  .social-narrative article:first-child {
+    grid-column: auto;
+  }
+}

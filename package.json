@@ -1,0 +1,17 @@
+{
+  "name": "persona-atlas",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "package:extension": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-extension.ps1",
+    "build:site": "node scripts/build-cloudflare.mjs",
+    "build:cloudflare": "npm run package:extension && npm run build:site",
+    "build:pages": "npm run build:cloudflare && npx --yes esbuild cloudflare/worker.js --bundle --format=esm --platform=browser --outfile=cloudflare/public/_worker.js",
+    "deploy:pages": "npm run build:pages && npx --yes wrangler@4 pages deploy cloudflare/public --project-name persona-atlas --branch main",
+    "dev:cloudflare": "npm run build:cloudflare && npx --yes wrangler@4 dev --local --config wrangler.toml --var PUBLIC_SITE_URL:http://127.0.0.1:8787",
+    "deploy:cloudflare": "npm run build:cloudflare && npx --yes wrangler@4 deploy --config wrangler.toml"
+  }
+}

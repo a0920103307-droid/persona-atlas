@@ -1,0 +1,19 @@
+{
+  "name": "Persona Atlas | Social Persona Cards",
+  "short_name": "Persona Atlas",
+  "description": "Turn the social profile you choose into an English-first persona card with explicit consent.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e6",
+  "theme_color": "#f6f1e6",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

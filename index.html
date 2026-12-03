@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Turn the social profile you choose into an English-first persona card, with explicit consent and no background scraping."
+    />
+    <meta name="theme-color" content="#f6f1e6" />
+    <title>Persona Atlas | Social Persona Cards</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css?v=0.2.0" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Persona Atlas home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-copy">
+          <strong data-i18n="brand">PERSONA ATLAS</strong>
+          <small data-i18n="brandSub">PERSONA ATLAS</small>
+        </span>
+      </a>
+      <button id="locale-toggle" class="pill-button" type="button" aria-label="Switch language">
+        繁中
+      </button>
+    </header>
+
+    <main>
+      <section id="screen-landing" class="screen landing">
+        <div class="hero-orbit" aria-hidden="true">
+          <span class="orbit orbit-a"></span>
+          <span class="orbit orbit-b"></span>
+          <span class="orbit-dot dot-a"></span>
+          <span class="orbit-dot dot-b"></span>
+          <span class="orbit-dot dot-c"></span>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="eyebrow">ENGLISH-FIRST SOCIAL PERSONA ANALYSIS</p>
+          <h1 data-i18n="heroTitle">Your social profile,<br />not another questionnaire.</h1>
+          <p class="hero-intro" data-i18n="heroIntro">
+            Open your own profile, review what the extension sees, and turn the
+            posts you consent to share into a shareable persona card.
+          </p>
+          <div class="hero-actions">
+            <a id="extension-link" class="primary-button" href="./extension.html">
+              <span data-i18n="extensionCta">Get the social persona extension</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button id="start-button" class="secondary-button" type="button">
+              <span data-i18n="start">Use the 5-minute questionnaire instead</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button id="resume-button" class="text-button" type="button" hidden>
+              <span data-i18n="resume">繼續上次作答</span>
+            </button>
+          </div>
+          <ul class="trust-list">
+            <li data-i18n="trustOne">You choose the profile and click capture</li>
+            <li data-i18n="trustTwo">No passwords, cookies, or background scraping</li>
+            <li data-i18n="trustThree">AI reflection, not psychological diagnosis</li>
+          </ul>
+        </div>
+
+        <div class="sample-stack" aria-hidden="true">
+          <article class="sample-card sample-back">
+            <span>04 / INNER WEATHER</span>
+          </article>
+          <article class="sample-card sample-main">
+            <div class="sample-topline">
+              <span>PERSONA ATLAS</span>
+              <span>●</span>
+            </div>
+            <p>INFP?</p>
+            <h2 data-i18n="sampleArchetype">Moonkeeper</h2>
+            <p class="sample-tagline" data-i18n="sampleTagline">Holding the feelings that go unspoken but matter.</p>
+            <div class="sample-axes">
+              <span>HAVEN</span><i style="--v: 28%"></i><span>STAGE</span>
+              <span>DETAIL</span><i style="--v: 74%"></i><span>PATTERN</span>
+              <span>HEART</span><i style="--v: 33%"></i><span>LOGIC</span>
+              <span>PLAN</span><i style="--v: 61%"></i><span>IMPROV</span>
+            </div>
+          </article>
+          <article class="sample-card sample-note">
+            <span data-i18n="sampleNote">01 / Read the rhythm</span>
+          </article>
+        </div>
+
+        <section class="how-section">
+          <p class="section-kicker">HOW IT WORKS</p>
+          <h2 data-i18n="howTitle">One card can open a real conversation.</h2>
+          <div class="step-grid">
+            <article>
+              <span>01</span>
+              <h3 data-i18n="howOneTitle">Capture your public signal</h3>
+              <p data-i18n="howOneBody">Open your own profile, review the visible posts, and approve exactly what the extension may analyze.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3 data-i18n="howTwoTitle">Get your persona card</h3>
+              <p data-i18n="howTwoBody">AI turns the approved profile snapshot into an archetype, four social axes, and a card built to share.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3 data-i18n="howThreeTitle">Compare the rhythm</h3>
+              <p data-i18n="howThreeBody">Invite someone when both sides agree, then read five relationship facets instead of one generic match score.</p>
+            </article>
+          </div>
+        </section>
+
+        <details class="privacy-panel">
+          <summary data-i18n="privacyTitle">How is my data handled?</summary>
+          <p data-i18n="privacyBody">
+            The profile extension reads only the page you actively choose, shows a preview, and requires consent before upload. Captures expire after 30 days and can be deleted immediately after analysis.
+          </p>
+        </details>
+      </section>
+
+      <section id="screen-invite" class="screen narrow" hidden>
+        <div class="invite-letter">
+          <p class="eyebrow" data-i18n="inviteEyebrow">你收到一張關係邀請</p>
+          <h1 id="invite-heading"></h1>
+          <p id="invite-description" class="lead"></p>
+          <div class="consent-grid">
+            <article>
+              <span aria-hidden="true">✓</span>
+              <p data-i18n="consentSee">對方會看到：你的人格原型、四個偏好分數與五個關係面向。</p>
+            </article>
+            <article>
+              <span aria-hidden="true">×</span>
+              <p data-i18n="consentNoSee">對方不會看到：逐題答案、email、帳號、對話或裝置資料。</p>
+            </article>
+            <article>
+              <span aria-hidden="true">↺</span>
+              <p data-i18n="consentControl">你之後可以停止、撤回或清除本機結果。</p>
+            </article>
+          </div>
+          <p id="invite-existing-note" class="microcopy" hidden></p>
+          <div class="hero-actions">
+            <button id="accept-invite" class="primary-button" type="button">
+              <span data-i18n="acceptInvite">接受並開始</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button id="decline-invite" class="text-button" type="button" data-i18n="declineInvite">
+              先不要
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-quiz" class="screen narrow quiz-screen" hidden>
+        <div class="quiz-meta">
+          <button id="quiz-back" class="icon-button" type="button" aria-label="Previous question">←</button>
+          <span id="quiz-step-label"></span>
+          <span id="quiz-section"></span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <i id="progress-fill"></i>
+        </div>
+        <div class="question-card">
+          <p class="question-number" id="question-number"></p>
+          <h1 id="question-text"></h1>
+          <p class="question-hint" data-i18n="questionHint">選最接近第一直覺的答案，不需要想得太久。</p>
+          <div id="answer-options" class="answer-options" role="group" aria-label="Answer options"></div>
+        </div>
+        <p class="microcopy" data-i18n="questionPrivacy">題目與作答只保存在你的瀏覽器。</p>
+      </section>
+
+      <section id="screen-result" class="screen result-screen" hidden>
+        <div class="result-header">
+          <p class="eyebrow" data-i18n="resultEyebrow">你的本機人格卡已完成</p>
+          <h1 id="result-title"></h1>
+          <p id="result-tagline" class="lead"></p>
+          <p id="confidence-note" class="microcopy"></p>
+        </div>
+
+        <div class="persona-panel">
+          <div id="result-emblem" class="persona-emblem" aria-hidden="true"></div>
+          <div>
+            <p class="panel-label" data-i18n="resultPattern">互動紋理</p>
+            <p id="result-summary"></p>
+          </div>
+        </div>
+        <div class="insight-grid">
+          <article>
+            <span data-i18n="giftLabel">你的自然優勢</span>
+            <p id="result-gift"></p>
+          </article>
+          <article>
+            <span data-i18n="watchLabel">值得留意的盲點</span>
+            <p id="result-watch"></p>
+          </article>
+        </div>
+        <div id="axis-list" class="axis-list"></div>
+
+        <section id="atlas-history" class="atlas-history" hidden>
+          <div>
+            <p class="section-kicker">PRIVATE RELATIONSHIP ATLAS</p>
+            <h2 data-i18n="atlasTitle">你的私人關係圖鑑</h2>
+            <p data-i18n="atlasBody">同一份人格結果可以連結不同的人；每段關係只保存在這台裝置。</p>
+          </div>
+          <div id="atlas-list" class="atlas-list"></div>
+        </section>
+
+        <section class="invite-builder">
+          <div>
+            <p class="section-kicker">CREATE A CONSENT LINK</p>
+            <h2 data-i18n="inviteBuilderTitle">邀請一個人，看見你們的互動節奏。</h2>
+            <p data-i18n="inviteBuilderBody">
+              連結不會帶上你的逐題答案。對方會先看到邀請內容，再決定是否參與。
+            </p>
+          </div>
+          <form id="invite-form">
+            <label for="invite-name" data-i18n="nicknameLabel">你的顯示暱稱</label>
+            <input id="invite-name" name="nickname" type="text" maxlength="28" autocomplete="nickname" />
+            <label for="relationship-type" data-i18n="relationshipLabel">你們的關係</label>
+            <select id="relationship-type" name="relationshipType">
+              <option value="friend" data-i18n="relationFriend">朋友</option>
+              <option value="love" data-i18n="relationLove">戀愛</option>
+              <option value="work" data-i18n="relationWork">合作</option>
+            </select>
+            <button class="primary-button" type="submit">
+              <span data-i18n="createInvite">建立安全邀請連結</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+          <div id="invite-output" class="invite-output" hidden>
+            <label for="invite-url" data-i18n="inviteUrlLabel">你的邀請連結</label>
+            <div class="copy-row">
+              <input id="invite-url" type="text" readonly />
+              <button id="copy-invite" class="secondary-button" type="button" data-i18n="copy">複製</button>
+              <button id="share-invite" class="secondary-button" type="button" data-i18n="shareInvite">
+                分享
+              </button>
+            </div>
+            <p class="microcopy" data-i18n="inviteExpiry">本機版連結不會過期；正式版將預設 7 天失效並可手動撤銷。</p>
+            <button id="revoke-invite" class="text-button danger" type="button" data-i18n="revokeInvite" hidden>
+              撤銷伺服器邀請
+            </button>
+          </div>
+        </section>
+
+        <div class="result-actions">
+          <button id="download-persona" class="secondary-button" type="button" data-i18n="downloadCard">
+            下載人格卡
+          </button>
+          <button id="export-data" class="secondary-button" type="button" data-i18n="exportData">
+            匯出我的資料
+          </button>
+          <button id="import-data" class="secondary-button" type="button" data-i18n="importData">
+            匯入備份
+          </button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden />
+          <button id="reset-app" class="text-button danger" type="button" data-i18n="clearAll">
+            清除本機資料
+          </button>
+        </div>
+      </section>
+
+      <section id="screen-pair" class="screen pair-screen" hidden>
+        <div class="result-header">
+          <p class="eyebrow" data-i18n="pairEyebrow">雙方已完成，這是一張互動地圖</p>
+          <h1 id="pair-title"></h1>
+          <p id="pair-tagline" class="lead"></p>
+        </div>
+
+        <div class="pair-personas">
+          <article>
+            <span id="left-nickname"></span>
+            <strong id="left-archetype"></strong>
+          </article>
+          <div class="pair-symbol" aria-hidden="true">×</div>
+          <article>
+            <span id="right-nickname"></span>
+            <strong id="right-archetype"></strong>
+          </article>
+        </div>
+
+        <div id="facet-list" class="facet-list"></div>
+
+        <div class="free-reading">
+          <article>
+            <p class="panel-label" id="strongest-label"></p>
+            <p id="strongest-copy"></p>
+          </article>
+          <article>
+            <p class="panel-label" id="lowest-label"></p>
+            <p id="lowest-copy"></p>
+          </article>
+          <article>
+            <p class="panel-label" id="priority-label"></p>
+            <p id="priority-copy"></p>
+          </article>
+        </div>
+
+        <section id="pair-feedback" class="feedback-card">
+          <div>
+            <p class="panel-label" data-i18n="feedbackTitle">這張圖有幫助你理解你們的互動嗎？</p>
+            <p data-i18n="feedbackBody">只記錄「有幫助／還沒有」，不會儲存任何自由文字。</p>
+          </div>
+          <div class="feedback-actions">
+            <button type="button" data-helpful="true" data-i18n="feedbackYes">有幫助</button>
+            <button type="button" data-helpful="false" data-i18n="feedbackNo">還沒有</button>
+          </div>
+          <p id="feedback-thanks" class="microcopy" hidden data-i18n="feedbackThanks">已記錄，謝謝。</p>
+        </section>
+
+        <section class="ai-card">
+          <div>
+            <p class="section-kicker">AI PERSPECTIVE · OPTIONAL</p>
+            <h2 data-i18n="aiTitle">請 AI 再讀一次你們的互動</h2>
+            <p data-i18n="aiBody">
+              AI 只會收到原型、五個取整分數與關係類型，不會收到逐題答案或暱稱。失敗時固定解讀仍可使用。
+            </p>
+          </div>
+          <button id="generate-ai" class="secondary-button" type="button" data-i18n="generateAi">
+            產生 AI 解讀
+          </button>
+          <p id="ai-status" class="microcopy"></p>
+          <div id="ai-output" class="ai-output" hidden></div>
+        </section>
+
+        <section class="paywall-card">
+          <div>
+            <p class="section-kicker">DEEPER ATLAS</p>
+            <h2 data-i18n="deepTitle">解鎖你們的完整關係圖鑑</h2>
+            <ul>
+              <li data-i18n="deepOne">五面向的完整解釋與對話提示</li>
+              <li data-i18n="deepTwo">各個差異最可能出現在哪些日常情境</li>
+              <li data-i18n="deepThree">三個可以實際嘗試的協調實驗</li>
+              <li data-i18n="deepFour">下載雙人關係卡</li>
+            </ul>
+          </div>
+          <div class="price-box">
+            <strong>US$4.99</strong>
+            <span data-i18n="oneTime">一次購買，不是訂閱</span>
+            <button id="notify-payment" class="primary-button" type="button">
+              <span data-i18n="paymentPending">本機版尚未開通付款</span>
+              <span aria-hidden="true">◇</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="result-actions">
+          <button id="download-pair" class="secondary-button" type="button" data-i18n="downloadPair">
+            下載關係卡
+          </button>
+          <button id="back-to-atlas" class="text-button" type="button" data-i18n="backToAtlas">
+            回到我的圖鑑
+          </button>
+          <button id="pair-reset" class="text-button danger" type="button" data-i18n="clearAll">
+            清除本機資料
+          </button>
+        </div>
+        <p id="pair-disclaimer" class="disclaimer"></p>
+      </section>
+    </main>
+
+    <footer>
+      <p data-i18n="footerNote">娛樂與自我反思工具，不構成心理診斷、醫療建議或關係判決。</p>
+      <nav class="footer-links" aria-label="Legal and QA">
+        <a href="./privacy.html" data-i18n="privacyLink">隱私與資料控制</a>
+        <a href="./terms.html" data-i18n="termsLink">使用條款</a>
+        <a id="qa-link" href="./analytics.html">Local QA</a>
+      </nav>
+      <p>© 2026 PERSONA ATLAS · SOCIAL PERSONA P1</p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./src/app.js?v=0.2.0"></script>
+  </body>
+</html>

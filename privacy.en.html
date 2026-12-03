@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Privacy and data controls for the Persona Atlas local MVP."
+    />
+    <title>Privacy & Data Control｜Persona Atlas</title>
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./legal.css?v=0.2.0" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./">
+        <img src="./assets/icon.svg" alt="" />
+        <span><strong>PERSONA ATLAS</strong><small>人格圖鑑</small></span>
+      </a>
+      <nav>
+        <a href="./">Product</a>
+        <a href="./terms.en.html">Terms</a>
+        <a href="./privacy.en.html" aria-current="page">Privacy</a>
+        <a href="./privacy.html" lang="zh-Hant">繁中</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="eyebrow">PRIVACY & DATA CONTROL · P0 DRAFT</p>
+      <h1>Your data should be yours to take and yours to delete.</h1>
+      <p class="lead">
+        This page describes the actual behavior of the local MVP. It is not final legal advice; the commercial release will require market-specific legal review.
+      </p>
+      <p class="updated">Effective / updated: 2026-12-03</p>
+
+      <section>
+        <h2>1. The two modes use different data flows</h2>
+        <p>
+          Manual questionnaire mode can perform scoring and card generation in your browser. In Social Capture mode, you open your own X, Threads, Instagram, or LinkedIn profile and review a preview before consenting. The visible profile and posts are then sent to Cloudflare D1 and DeepSeek to generate reflection.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Data stored on your device</h2>
+        <ul>
+          <li>48 core persona answers and five relationship preferences.</li>
+          <li>Four scores, an archetype, confidence, and a possible alternate archetype.</li>
+          <li>Your chosen nickname, interface language, and relationship type.</li>
+          <li>Your private atlas, including relationship data another person voluntarily shared.</li>
+          <li>Social capture platform, public profile URL, display name, handle, page description, and up to 15 visible posts; the server retains these for at most 30 days.</li>
+          <li>Password-free anonymous product events and a random session ID.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. What an invite link contains</h2>
+        <p>
+          The invite contains your chosen nickname, archetype ID, four rounded scores, five relationship preferences, relationship type, creation time, and consent version. It does not contain individual answers, email, social accounts, chats, or device data.
+        </p>
+        <p>
+          Anyone with the link can read those values. Share it only with someone you intend to include. Local invites expire after seven days; production will add server-side revocation.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Social capture and AI</h2>
+        <p>
+          The extension reads the current platform tab only after you click “Read this profile.” It does not read passwords, cookies, private messages, or other tabs. It shows a preview before upload and requires you to confirm ownership or permission.
+        </p>
+        <p>
+          AI receives the visible profile information and posts you consent to send. Its output is entertainment and reflection, not psychological diagnosis. Captures and analyses are retained for at most 30 days by default and can be deleted immediately from the result page.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Anonymous events</h2>
+        <p>
+          Local QA events measure basic funnel steps such as opening, completion, invite creation, acceptance, pair completion, downloads, and feedback. Events use a fixed allowlist. Nicknames, email, answer values, and free text are discarded.
+        </p>
+        <p>You can inspect or export them from the <a href="./analytics.html">local QA page</a>, or clear them.</p>
+      </section>
+
+      <section>
+        <h2>6. Retention</h2>
+        <ul>
+          <li>Local answers and relationships remain until you delete them or clear browser storage.</li>
+          <li>Social captures and AI analyses are retained for at most 30 days and become unavailable immediately after deletion.</li>
+          <li>Invite links expire seven days after creation.</li>
+          <li>The local QA system retains at most the latest 1,000 events.</li>
+          <li>This build has no server-side copy or remote backup.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. Your controls</h2>
+        <ul>
+          <li>Export or import a validated JSON backup from the result page.</li>
+          <li>Delete individual relationships from your private atlas.</li>
+          <li>Delete a social capture and its AI analysis from the result page.</li>
+          <li>Use “Clear local data” to remove product state and QA events.</li>
+          <li>Delete this site’s LocalStorage, cookies, and cache in browser settings.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>8. Age</h2>
+        <p>
+          This P0 build is intended for users aged 18 and over. Any future teen offering must introduce separate guardian, sharing, and deletion controls before launch.
+        </p>
+      </section>
+
+      <section>
+        <h2>9. Future changes</h2>
+        <p>
+          If accounts, cloud sync, AI APIs, payments, or third-party analytics are added, this page will identify the processors, cross-border transfers, retention, and required consents before collection begins. Future functionality will not be used to obscure what the current build actually does.
+        </p>
+      </section>
+
+      <aside>
+        <strong>Data requests</strong>
+        <p>
+          Use the in-product export and deletion controls for this local build. A formal contact and response-time process will be added before public beta.
+        </p>
+      </aside>
+    </main>
+
+    <footer>
+      <a href="./">Back to Persona Atlas</a>
+      <span>© 2026 Persona Atlas · P0</span>
+    </footer>
+  </body>
+</html>

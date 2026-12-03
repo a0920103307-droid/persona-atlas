@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="人格圖鑑本機 MVP 的隱私與資料控制說明。"
+    />
+    <title>隱私與資料控制｜人格圖鑑</title>
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./legal.css?v=0.2.0" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./">
+        <img src="./assets/icon.svg" alt="" />
+        <span><strong>人格圖鑑</strong><small>PERSONA ATLAS</small></span>
+      </a>
+      <nav>
+        <a href="./">產品</a>
+        <a href="./terms.html">使用條款</a>
+        <a href="./privacy.html" aria-current="page">隱私</a>
+        <a href="./privacy.en.html" lang="en">EN</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="eyebrow">PRIVACY & DATA CONTROL · P0 DRAFT</p>
+      <h1>你的資料，應該能由你帶走，也能由你刪除。</h1>
+      <p class="lead">
+        本頁描述目前本機 MVP 的實際行為。它不是正式法律意見；公開商業發布前仍需依目標市場完成法務審閱。
+      </p>
+      <p class="updated">生效／更新日期：2026-12-03</p>
+
+      <section>
+        <h2>1. 兩種模式有不同的資料流</h2>
+        <p>
+          手動問卷模式可在瀏覽器內完成計分與卡片。社群擷取模式則由使用者主動開啟自己的 X、Threads、Instagram 或 LinkedIn 檔案，預覽後同意送出；此時可見的個人檔案與貼文會送到 Cloudflare D1 與 DeepSeek 生成反思。
+        </p>
+      </section>
+
+      <section>
+        <h2>2. 保存在你裝置上的資料</h2>
+        <ul>
+          <li>48 題核心人格作答與 5 題關係偏好。</li>
+          <li>四個人格分數、原型、confidence 與相近第二原型。</li>
+          <li>你選擇的暱稱、介面語言與關係類型。</li>
+          <li>你建立的私人關係圖鑑，包括對方自願分享的原型、分數、偏好與關係類型。</li>
+          <li>社群擷取的平台、公開頁面網址、顯示名稱、handle、頁面簡介與最多 15 則可見貼文；伺服器保存最多 30 天。</li>
+          <li>不含密碼的匿名產品事件，以及隨機工作階段 ID。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. 邀請連結包含什麼</h2>
+        <p>
+          邀請連結包含：你自選的暱稱、原型 ID、四個取整分數、五個關係偏好、關係類型、建立時間與同意條款版本。它不包含逐題答案、email、社群帳號、聊天內容或裝置資訊。
+        </p>
+        <p>
+          任何持有連結的人都能讀取這些內容。請只把連結傳給你願意分享的人。本機版邀請預設 7 天失效；正式版會加入伺服器端撤銷。
+        </p>
+      </section>
+
+      <section>
+        <h2>4. 社群擷取與 AI</h2>
+        <p>
+          擴充功能只在使用者按下「Read this profile」後讀取目前作用中的平台頁面；不讀密碼、Cookie、私訊或其他分頁。送出前會顯示預覽並要求確認所有權或授權。
+        </p>
+        <p>
+          AI 會收到你同意送出的可見貼文與基本 profile 資訊。AI 輸出只作娛樂與反思，不是心理診斷。社群快照與分析預設最多保存 30 天，且可在結果頁立即刪除。
+        </p>
+      </section>
+
+      <section>
+        <h2>5. 匿名事件</h2>
+        <p>
+          本機 QA 事件只用來計算漏斗，例如開啟、測驗完成、邀請建立、接受、雙人完成、下載與回饋。事件欄位採固定白名單；暱稱、email、答案值與自由文字會被丟棄。
+        </p>
+        <p>
+          你可以在 <a href="./analytics.html">本機 QA 頁</a>查看與匯出事件，或直接清除。
+        </p>
+      </section>
+
+      <section>
+        <h2>6. 保存期間</h2>
+        <ul>
+          <li>本機作答與關係紀錄：保存在裝置上，直到你刪除或清除瀏覽器資料。</li>
+          <li>社群快照與 AI 分析：伺服器最多保存 30 天；立即刪除後 API 不再提供。</li>
+          <li>邀請連結：自建立起 7 天後失效。</li>
+          <li>匿名事件：最多保留最近 1,000 筆。</li>
+          <li>目前沒有伺服器端備份或異地副本。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. 你可以做什麼</h2>
+        <ul>
+          <li>在測驗結果頁匯出或匯入經驗證的 JSON 備份。</li>
+          <li>在私人關係圖鑑逐筆刪除關係。</li>
+          <li>在社群人格結果頁立即刪除擷取快照與 AI 分析。</li>
+          <li>使用「清除本機資料」刪除產品狀態與 QA 事件。</li>
+          <li>在瀏覽器設定中刪除本站的 LocalStorage、Cookie 與快取。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>8. 兒童與未成年人</h2>
+        <p>
+          本 P0 版本設定為 18 歲以上。正式發布前若調整年齡範圍，必須另行設計監護、分享與刪除流程。
+        </p>
+      </section>
+
+      <section>
+        <h2>9. 未來變更</h2>
+        <p>
+          若未來加入帳號、雲端同步、AI API、金流或第三方分析，會在收集前更新本頁、公布處理者、跨境傳輸與保存方式，並重新取得必要的同意。本文件不會用未來功能掩蓋目前未實作的行為。
+        </p>
+      </section>
+
+      <aside>
+        <strong>資料請求</strong>
+        <p>
+          目前請使用產品內的匯出與清除功能處理資料。公開 Beta 上線前會補上正式聯絡窗口與處理期限。
+        </p>
+      </aside>
+    </main>
+
+    <footer>
+      <a href="./">回到人格圖鑑</a>
+      <span>© 2026 Persona Atlas · P0</span>
+    </footer>
+  </body>
+</html>

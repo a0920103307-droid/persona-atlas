@@ -1,0 +1,18 @@
+provider,model,input_usd_per_1m,output_usd_per_1m,source_url,notes
+OpenAI,GPT-6 Luna,0.10,0.50,https://openai.com/api/pricing/,Batch -50%; cached input USD 0.01
+OpenAI,GPT-6 Terra,1.00,5.00,https://openai.com/api/pricing/,Batch -50%; cached input USD 0.05
+OpenAI,GPT-6 Sol,2.00,10.00,https://openai.com/api/pricing/,Batch -50%; cached input USD 0.10
+OpenAI,GPT-6.2 Astra,8.00,40.00,https://openai.com/api/pricing/,Batch -50%; cached input USD 0.40
+Anthropic,Claude Haiku 5.5,0.10,0.50,https://platform.claude.com/docs/en/about-claude/pricing,Applies to prompts up to 100K tokens
+Anthropic,Claude Sonnet 5.5,2.00,10.00,https://platform.claude.com/docs/en/about-claude/pricing,Cache hit USD 0.10; batch -50%
+Anthropic,Claude Opus 5.5,4.00,20.00,https://platform.claude.com/docs/en/about-claude/pricing,Batch -50%
+Anthropic,Claude Fable 5.2,8.00,40.00,https://platform.claude.com/docs/en/about-claude/pricing,Batch -50%
+Google,Gemini 3.1 Flash-Lite,0.25,1.50,https://ai.google.dev/gemini-api/docs/pricing?hl=en,Text/image/video input
+Google,Gemini 3.5 Flash-Lite,0.30,2.50,https://ai.google.dev/gemini-api/docs/pricing?hl=en,Text/image/video/audio input
+Google,Gemini 3.8 Flash,0.75,3.75,https://ai.google.dev/gemini-api/docs/pricing?hl=en,Promotional through 2026-12-31
+Google,Gemini 4 Hydrogen,1.50,7.50,https://ai.google.dev/gemini-api/docs/pricing?hl=en,Free tier inputs are used to improve products
+Google,Gemini 4 Neon,3.00,15.00,https://ai.google.dev/gemini-api/docs/pricing?hl=en,No free tier
+xAI,Grok 4.7,2.00,6.00,https://docs.grok.com/developers/models,Official model page price
+DeepSeek,DeepSeek Flash off-peak,0.15,0.60,https://api-docs.deepseek.com/quick_start/pricing/,Peak is double off-peak
+DeepSeek,DeepSeek Flash peak,0.30,1.20,https://api-docs.deepseek.com/quick_start/pricing/,Peak hours listed by DeepSeek
+Groq,GPT-OSS 120B,0.33,0.71,https://console.groq.com/docs/models,~500 tokens/sec

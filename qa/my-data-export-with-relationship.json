@@ -1,0 +1,128 @@
+{
+  "schema": "persona-atlas-local-export-v2",
+  "exportedAt": "2026-12-03T13:47:09.896Z",
+  "instrumentVersion": "pa-53.2026-12-03.p0",
+  "scoringVersion": "pa-score.2026-12-03.1",
+  "locale": "zh-Hant",
+  "answers": {
+    "q.energy.001": 5,
+    "q.energy.002": 1,
+    "q.energy.003": 5,
+    "q.energy.004": 1,
+    "q.energy.005": 5,
+    "q.energy.006": 1,
+    "q.energy.007": 5,
+    "q.energy.008": 1,
+    "q.energy.009": 5,
+    "q.energy.010": 1,
+    "q.energy.011": 5,
+    "q.energy.012": 1,
+    "q.attention.001": 5,
+    "q.attention.002": 1,
+    "q.attention.003": 5,
+    "q.attention.004": 1,
+    "q.attention.005": 5,
+    "q.attention.006": 1,
+    "q.attention.007": 5,
+    "q.attention.008": 1,
+    "q.attention.009": 5,
+    "q.attention.010": 1,
+    "q.attention.011": 5,
+    "q.attention.012": 1,
+    "q.decision.001": 5,
+    "q.decision.002": 1,
+    "q.decision.003": 5,
+    "q.decision.004": 1,
+    "q.decision.005": 5,
+    "q.decision.006": 1,
+    "q.decision.007": 5,
+    "q.decision.008": 1,
+    "q.decision.009": 5,
+    "q.decision.010": 1,
+    "q.decision.011": 5,
+    "q.decision.012": 1,
+    "q.rhythm.001": 5,
+    "q.rhythm.002": 1,
+    "q.rhythm.003": 5,
+    "q.rhythm.004": 1,
+    "q.rhythm.005": 5,
+    "q.rhythm.006": 1,
+    "q.rhythm.007": 5,
+    "q.rhythm.008": 1,
+    "q.rhythm.009": 5,
+    "q.rhythm.010": 1,
+    "q.rhythm.011": 5,
+    "q.rhythm.012": 1
+  },
+  "preferences": {
+    "pair.directness": 5,
+    "pair.space": 1,
+    "pair.change": 5,
+    "pair.reliability": 1,
+    "pair.repair": 5
+  },
+  "profile": {
+    "scores": {
+      "energy": 100,
+      "attention": 100,
+      "decision": 100,
+      "rhythm": 0
+    },
+    "archetypeId": "conductor",
+    "alternateArchetypeId": null,
+    "confidence": "high",
+    "preferences": {
+      "pair.directness": 5,
+      "pair.space": 1,
+      "pair.change": 5,
+      "pair.reliability": 1,
+      "pair.repair": 5
+    }
+  },
+  "relationships": [
+    {
+      "id": "eyJ2IjoyLCJ0cyI6MTc5NjMwNTYwODIyMywiY3YiOjEsIm4iOiLmuKzoqabmnIjkuq4iLCJ0IjoibG92ZSIsImEiOiJzcGFya19icm9rZXIiLCJzIjp7ImVuZXJneSI6NTAsImF0dGVudGlvbiI6NTAsImRlY2lzaW9uIjo1MCwicmh5dGhtIjo1MH0sInAiOnsicGFpci5kaXJlY3RuZXNzIjo1LCJwYWlyLnNwYWNlIjo1LCJwYWlyLmNoYW5nZSI6NSwicGFpci5yZWxpYWJpbGl0eSI6NSwicGFpci5yZXBhaXIiOjV9fQ",
+      "createdAt": "2026-12-03T13:46:48.223Z",
+      "completedAt": "2026-12-03T13:47:08.058Z",
+      "relationshipType": "love",
+      "selfProfile": {
+        "scores": {
+          "energy": 100,
+          "attention": 100,
+          "decision": 100,
+          "rhythm": 0
+        },
+        "archetypeId": "conductor",
+        "alternateArchetypeId": null,
+        "confidence": "high",
+        "preferences": {
+          "pair.directness": 5,
+          "pair.space": 1,
+          "pair.change": 5,
+          "pair.reliability": 1,
+          "pair.repair": 5
+        }
+      },
+      "partner": {
+        "version": 2,
+        "createdAt": 1796305608223,
+        "consentVersion": 1,
+        "nickname": "測試月亮",
+        "archetypeId": "spark_broker",
+        "scores": {
+          "energy": 50,
+          "attention": 50,
+          "decision": 50,
+          "rhythm": 50
+        },
+        "preferences": {
+          "pair.directness": 5,
+          "pair.space": 5,
+          "pair.change": 5,
+          "pair.reliability": 5,
+          "pair.repair": 5
+        }
+      }
+    }
+  ]
+}

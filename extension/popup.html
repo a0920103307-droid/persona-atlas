@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Persona Atlas Capture</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div>
+        <strong>PERSONA ATLAS</strong>
+        <span>SOCIAL CAPTURE</span>
+      </div>
+    </header>
+
+    <main>
+      <p class="eyebrow">YOUR PROFILE, YOUR CONSENT</p>
+      <h1>Turn the page you choose into a persona card.</h1>
+      <p class="intro">
+        Open your own X, Threads, Instagram or LinkedIn profile, then capture the
+        visible profile and recent posts. Nothing runs in the background.
+      </p>
+
+      <button id="capture" class="primary" type="button">Read this profile</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="preview" class="preview" hidden>
+        <div class="preview-head">
+          <span id="platform"></span>
+          <strong id="profile-name"></strong>
+          <small id="profile-handle"></small>
+        </div>
+        <p id="profile-bio"></p>
+        <p id="post-summary"></p>
+        <div id="post-samples" class="post-samples"></div>
+      </section>
+
+      <label class="consent" for="consent">
+        <input id="consent" type="checkbox" />
+        <span>
+          I own this profile, or I have permission to analyze these visible
+          posts. I understand the text will be sent to Persona Atlas for
+          AI-generated reflection and deleted after 30 days or on request.
+        </span>
+      </label>
+
+      <button id="analyze" class="primary" type="button" disabled>
+        Analyze in Persona Atlas ↗
+      </button>
+
+      <details>
+        <summary>API endpoint</summary>
+        <label for="api-base">Persona Atlas origin</label>
+        <input id="api-base" type="url" />
+        <p>Use <code>http://127.0.0.1:8787</code> for local development.</p>
+      </details>
+
+      <p class="fine">
+        No passwords, cookies, private messages or unrelated tabs are read.
+        Captures are user-initiated and should only be used with consent.
+      </p>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+vendor,plan,base_monthly_usd,included_usage,overage_or_notes,source_url
+Cloudflare Workers,Free,0,100000 requests/day; 10ms CPU per invocation,Static assets free and unlimited,https://developers.cloudflare.com/workers/platform/pricing/
+Cloudflare Workers,Paid,5,10M requests/month; 30M CPU ms/month,$0.30 per extra 1M requests; $0.02 per extra 1M CPU ms,https://developers.cloudflare.com/workers/platform/pricing/
+Cloudflare D1,Paid included,0,25B rows read/month; 50M rows written/month; 5GB storage,$0.001 per extra 1M rows read; $1 per extra 1M rows written; $0.75/GB-month,https://developers.cloudflare.com/d1/platform/pricing/
+Cloudflare R2,Free,0,10GB-month storage; 1M Class A; 10M Class B,Egress free,https://developers.cloudflare.com/r2/pricing/
+Supabase,Free,0,50000 MAU; 500MB DB; 1GB file storage,Project pauses after one week inactivity,https://supabase.com/pricing
+Supabase,Pro,25,100000 MAU; 8GB disk; 100GB file storage,$0.00325 per extra MAU; $0.09/GB extra egress,https://supabase.com/pricing
+Vercel,Hobby,0,Hobby allowances,Static/hobby constraints apply,https://vercel.com/pricing
+Vercel,Pro,20,$20 included usage credit,Usage above credit billed; spend management available,https://vercel.com/pricing
+Neon,Paid usage,0 minimum,Usage-based compute/storage; free plan available,Compute scales to zero; no fixed monthly minimum on paid plans,https://neon.com/pricing
+Stripe,Standard,0,No monthly fee,2.9% + USD 0.30 per successful card charge,https://stripe.com/pricing
