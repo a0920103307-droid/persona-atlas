@@ -95,7 +95,7 @@ Install in Chrome or Edge:
 
 No-install web entry:
 
-<https://persona.creatorreplyai.com/paste.html>
+<https://persona.creatorreplyai.com/paste.html?utm_source=github_readme&utm_medium=developer_documentation&utm_campaign=growth_validation_2026_12&utm_content=no_install_web_paste&experiment_id=pa-01>
 
 The extension requests only `activeTab`, `scripting`, and `storage`. It does not
 read passwords, cookies, private messages, or unrelated tabs. Platform DOM
